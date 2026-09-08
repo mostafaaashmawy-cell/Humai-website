@@ -1,122 +1,165 @@
+'use client';
+
+import React from 'react';
 import Link from 'next/link';
-import { Sparkles, Linkedin, Facebook, Instagram, Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react';
+import { Mail, MessageCircle, MapPin, ArrowUpRight } from 'lucide-react';
 import type { SiteDictionary } from '@/lib/i18n/types';
+import { HumAiLogo } from '@/components/common/HumAiLogo';
 
 export function MarketingFooter({ dict }: { dict: SiteDictionary }) {
-  const homeHref = dict.locale === 'ar' ? '/ar' : '/en';
-  const securityHref = dict.locale === 'ar' ? '/ar/security' : '/en/security';
-  const contactHref = dict.locale === 'ar' ? '/ar/contact' : '/en/contact';
+  const f = dict.footer;
+  const l = dict.locale;
 
   return (
-    <footer className="bg-[#0D1117] dot-grid-bg border-t border-white/[0.06] pt-16 pb-8" dir={dict.dir}>
+    <footer className="bg-[#0B0F19] border-t border-white/[0.08] text-slate-300 pt-16 pb-10" dir={dict.dir}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 pb-12 border-b border-white/[0.06]">
-
-          {/* Col 1-2: Brand */}
-          <div className="lg:col-span-2 space-y-5">
-            <Link href={homeHref} className="inline-flex items-center gap-2.5 group">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-400 to-violet-500 flex items-center justify-center shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform">
-                <Sparkles className="w-4 h-4 text-white" />
-              </div>
-              <span className="text-2xl font-bold tracking-tight">
-                <span className="text-white">Hum</span>
-                <span className="bg-gradient-to-r from-cyan-400 to-violet-500 bg-clip-text text-transparent">Ai</span>
-              </span>
-            </Link>
-            <p className="text-[#94A3B8] text-sm leading-relaxed max-w-sm">
-              {dict.footer.tagline}
+        {/* Main 5-Column Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 pb-14 border-b border-white/[0.08]">
+          {/* Brand Info (Spans 2 columns on lg) */}
+          <div className="lg:col-span-2 space-y-6">
+            <HumAiLogo variant="dark" href={`/${l}/`} className="h-9 w-auto" />
+            <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
+              {f.tagline}
             </p>
-            <div className="flex items-center gap-3 pt-1">
-              {[
-                { icon: Linkedin, label: 'LinkedIn', href: 'https://linkedin.com' },
-                { icon: Facebook, label: 'Facebook', href: 'https://facebook.com' },
-                { icon: Instagram, label: 'Instagram', href: 'https://instagram.com' },
-              ].map(({ icon: Icon, label, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={label}
-                  className="w-9 h-9 rounded-lg bg-[#161B27] border border-white/[0.06] flex items-center justify-center text-[#94A3B8] hover:border-cyan-400/30 hover:text-cyan-400 transition-colors"
-                >
-                  <Icon className="w-4 h-4" />
-                </a>
-              ))}
+
+            {/* Direct Contact Details */}
+            <div className="space-y-2.5 pt-2">
+              <a
+                href={f.contact.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 text-xs text-slate-400 hover:text-emerald-400 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4 text-emerald-500 shrink-0" />
+                <span>واتساب مباشر: {dict.contact.directWhatsApp.number}</span>
+              </a>
+
+              <a
+                href={`mailto:${f.contact.email}`}
+                className="flex items-center gap-2.5 text-xs text-slate-400 hover:text-emerald-400 transition-colors"
+              >
+                <Mail className="w-4 h-4 text-slate-400 shrink-0" />
+                <span>{f.contact.email}</span>
+              </a>
+
+              <div className="flex items-center gap-2.5 text-xs text-slate-500">
+                <MapPin className="w-4 h-4 text-slate-500 shrink-0" />
+                <span>{f.contact.location}</span>
+              </div>
             </div>
           </div>
 
-          {/* Col 3: Quick Links */}
+          {/* Product & Platform Column */}
           <div className="space-y-4">
-            <h3 className="text-white text-sm font-semibold tracking-wider">{dict.footer.quickLinksTitle}</h3>
-            <ul className="space-y-3">
-              {dict.nav.links.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="text-[#94A3B8] hover:text-cyan-400 transition-colors text-sm">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+            <h4 className="text-white text-xs font-bold tracking-wider uppercase">{f.productTitle}</h4>
+            <ul className="space-y-2.5 text-xs">
+              <li>
+                <Link href={`/${l}/platform/`} className="hover:text-emerald-400 transition-colors">
+                  {f.links.platform}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${l}/ai-assistant/`} className="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+                  <span>{f.links.aiAssistant}</span>
+                  <span className="text-[10px] bg-emerald-500/20 text-emerald-400 font-bold px-1.5 py-0.5 rounded">AI</span>
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${l}/features/`} className="hover:text-emerald-400 transition-colors">
+                  {f.links.features}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${l}/blueprints/`} className="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+                  <span>{f.links.blueprints}</span>
+                  <span className="text-[10px] bg-white/10 text-slate-300 font-bold px-1.5 py-0.5 rounded">10</span>
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${l}/pricing/`} className="hover:text-emerald-400 transition-colors">
+                  {f.links.pricing}
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Col 4: Legal */}
+          {/* Solutions Column */}
           <div className="space-y-4">
-            <h3 className="text-white text-sm font-semibold tracking-wider">{dict.footer.legalTitle}</h3>
-            <ul className="space-y-3">
-              {dict.footer.legalLinks.map((label) => (
-                <li key={label}>
-                  <Link href={securityHref} className="text-[#94A3B8] hover:text-cyan-400 transition-colors text-sm">
-                    {label}
-                  </Link>
-                </li>
-              ))}
+            <h4 className="text-white text-xs font-bold tracking-wider uppercase">{f.solutionsTitle}</h4>
+            <ul className="space-y-2.5 text-xs text-slate-400">
+              <li>
+                <Link href={`/${l}/solutions/#business-owners`} className="hover:text-emerald-400 transition-colors">
+                  أصحاب الأعمال
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${l}/solutions/#hr-managers`} className="hover:text-emerald-400 transition-colors">
+                  مديرو الموارد البشرية
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${l}/solutions/#operations-managers`} className="hover:text-emerald-400 transition-colors">
+                  مديرو العمليات
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${l}/solutions/#growing-smes`} className="hover:text-emerald-400 transition-colors">
+                  الشركات سريعة النمو
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Col 5: Contact */}
+          {/* Resources & Security Column */}
           <div className="space-y-4">
-            <h3 className="text-white text-sm font-semibold tracking-wider">{dict.footer.contactTitle}</h3>
-            <ul className="space-y-3 text-sm">
-              <li className="flex items-start gap-2.5">
-                <Mail className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
-                <a href={`mailto:${dict.footer.email}`} className="text-[#94A3B8] hover:text-cyan-400 transition-colors" dir="ltr">
-                  {dict.footer.email}
-                </a>
+            <h4 className="text-white text-xs font-bold tracking-wider uppercase">{f.resourcesTitle}</h4>
+            <ul className="space-y-2.5 text-xs text-slate-400">
+              <li>
+                <Link href={`/${l}/resources/`} className="hover:text-emerald-400 transition-colors">
+                  {f.links.resources}
+                </Link>
               </li>
-              <li className="flex items-start gap-2.5">
-                <Phone className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
-                <a href="https://wa.me/201000000000" target="_blank" rel="noreferrer" className="text-[#94A3B8] hover:text-cyan-400 transition-colors" dir="ltr">
-                  {dict.footer.phone}
-                </a>
+              <li>
+                <Link href={`/${l}/security/`} className="hover:text-emerald-400 transition-colors flex items-center gap-1">
+                  <span>{f.links.security}</span>
+                  <ArrowUpRight className="w-3 h-3 text-emerald-400" />
+                </Link>
               </li>
-              <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
-                <span className="text-[#94A3B8]">{dict.footer.location}</span>
+              <li>
+                <Link href={`/${l}/contact/`} className="hover:text-emerald-400 transition-colors">
+                  {f.links.contact}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${l}/security/#privacy`} className="hover:text-emerald-400 transition-colors">
+                  {f.links.privacy}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${l}/security/#terms`} className="hover:text-emerald-400 transition-colors">
+                  {f.links.terms}
+                </Link>
               </li>
             </ul>
-            <Link
-              href={contactHref}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors pt-1"
-            >
-              <span>{dict.footer.bookDemo}</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#4B5567]">
-          <p>{dict.footer.copyright}</p>
+        {/* Bottom Bar */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+          <div>{f.copyright}</div>
+
+          {/* Live Operational Status Indicator */}
           <div className="flex items-center gap-2">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
-            <span className="text-[#94A3B8] text-sm font-medium">{dict.footer.statusText}</span>
+            <span className="text-slate-400 font-medium">{f.statusText}</span>
           </div>
         </div>
       </div>
     </footer>
   );
 }
+
+export default MarketingFooter;

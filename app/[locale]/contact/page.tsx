@@ -1,104 +1,148 @@
+﻿import React from 'react';
+
+import { MessageCircle, Mail, MapPin, Clock, CalendarCheck } from 'lucide-react';
 import { getDictionary, locales, type Locale } from '@/lib/i18n';
 import { MarketingNavbar } from '@/components/marketing/layout/MarketingNavbar';
 import { MarketingFooter } from '@/components/marketing/layout/MarketingFooter';
-import { GlowOrbs } from '@/components/marketing/shared/GlowOrbs';
-import { SectionWrapper } from '@/components/marketing/motion/SectionWrapper';
 import { DemoBookingForm } from '@/components/marketing/contact/DemoBookingForm';
-import { CheckCircle2, MessageCircle } from 'lucide-react';
-import Link from 'next/link';
+import { SectionWrapper } from '@/components/marketing/motion/SectionWrapper';
 
 export async function generateStaticParams() {
-  return locales.map(l => ({ locale: l }));
+  return locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }) {
-  const { locale } = await params;
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: localeParam } = await params;
+  const locale = localeParam as Locale;
   const dict = getDictionary(locale);
-  return { title: dict.contact.meta.title, description: dict.contact.meta.description };
+  return {
+    title: dict.contact.meta.title,
+    description: dict.contact.meta.description,
+  };
 }
 
-export default async function ContactPage({ params }: { params: Promise<{ locale: Locale }> }) {
-  const { locale } = await params;
+export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: localeParam } = await params;
+  const locale = localeParam as Locale;
   const dict = getDictionary(locale);
-  const dir = dict.dir;
+  const isRtl = dict.dir === 'rtl';
+  const c = dict.contact;
 
   return (
-    <main dir={dir} className="min-h-screen bg-[#05070D] text-slate-200 font-sans selection:bg-cyan-500/30">
+    <div className="min-h-screen flex flex-col bg-[#0B0F19] text-slate-100 selection:bg-emerald-500/30 overflow-hidden" dir={dict.dir}>
       <MarketingNavbar dict={dict} />
-      
-      {/* Hero Section */}
-      <section className="relative overflow-hidden pt-32 pb-16 bg-[#05070D]">
-        <div className="absolute inset-0 dot-grid-bg opacity-30"></div>
-        <GlowOrbs />
-        <div className="container mx-auto px-6 relative z-10">
-          <SectionWrapper>
-            <div className="max-w-4xl mx-auto text-center space-y-6">
-              <div className="inline-flex items-center border border-cyan-400/30 text-cyan-400 bg-cyan-400/5 text-xs font-semibold px-3 py-1 rounded-full">
-                {dict.locale === 'ar' ? 'احجز عرضاً توضيحياً' : 'Book a Live Demo'}
-              </div>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white">
-                <span className="gradient-text">{dict.contact.hero.title}</span>
-              </h1>
-              <p className="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
-                {dict.contact.hero.description}
-              </p>
-            </div>
-          </SectionWrapper>
-        </div>
-      </section>
 
-      {/* Main Content */}
-      <section className="py-12 pb-24 bg-[#05070D]">
-        <div className="container mx-auto px-6 relative z-10 max-w-6xl">
-          <SectionWrapper>
-            <div className="flex flex-col md:flex-row gap-12 lg:gap-20">
-              
-              {/* Form Side */}
-              <div className="md:w-2/3">
-                <DemoBookingForm dict={dict} />
-              </div>
-              
-              {/* Benefits & WhatsApp Side */}
-              <div className="md:w-1/3 flex flex-col gap-8 pt-4 md:pt-0">
-                <div className="glass-card rounded-3xl p-8 border border-white/[0.06]">
-                  <h3 className="text-xl font-bold text-white mb-6">
-                    {dict.locale === 'ar' ? 'ماذا ستحصل في العرض التوضيحي؟' : 'Why Book a Demo?'}
-                  </h3>
-                  <ul className="space-y-4">
-                    {dict.contact.benefits.map((benefit: string, i: number) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
-                        <span className="text-slate-300 text-sm leading-relaxed">{benefit}</span>
-                      </li>
-                    ))}
-                  </ul>
+      <main className="flex-1">
+        {/* 1. HERO SECTION */}
+        <section className="relative pt-36 pb-12 md:pt-44 md:pb-16 overflow-hidden dot-grid-bg">
+          <div className="ambient-orb ambient-orb-green -top-24 start-1/4" />
+          <div className="ambient-orb ambient-orb-navy top-36 end-10" />
+
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <SectionWrapper>
+              <div className="flex flex-col items-center text-center max-w-4xl mx-auto space-y-6">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 shadow-sm">
+                  <CalendarCheck className="w-3.5 h-3.5" />
+                  <span>{c.hero.badge}</span>
                 </div>
-                
-                <div className="glass-card rounded-3xl p-8 border border-white/[0.06] text-center">
-                  <div className="w-16 h-16 rounded-full bg-[#25D366]/10 flex items-center justify-center text-[#25D366] mx-auto mb-4">
-                    <MessageCircle className="w-8 h-8" />
+
+                <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.2]">
+                  {c.hero.title}
+                </h1>
+
+                <p className="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
+                  {c.hero.subtitle}
+                </p>
+              </div>
+            </SectionWrapper>
+          </div>
+        </section>
+
+        {/* 2. MAIN BOOKING & CONTACT LAYOUT */}
+        <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-28">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            {/* Form Column */}
+            <div className="lg:col-span-7">
+              <SectionWrapper>
+                <div className="glass-card rounded-3xl p-8 sm:p-10 border border-white/[0.08]">
+                  <DemoBookingForm dict={dict} />
+                </div>
+              </SectionWrapper>
+            </div>
+
+            {/* Information & Direct Channels Column */}
+            <div className="lg:col-span-5 space-y-8">
+              <SectionWrapper delay={0.1}>
+                {/* Direct WhatsApp Callout */}
+                <div className="glass-card rounded-3xl p-8 border border-emerald-500/30 relative overflow-hidden bg-gradient-to-br from-[#121B2A] to-[#0A121E]">
+                  <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4 border border-emerald-500/30">
+                    <MessageCircle className="w-6 h-6" />
                   </div>
-                  <p className="text-slate-300 text-sm mb-6">
-                    {dict.contact.whatsappLabel}
+
+                  <h3 className="text-xl font-bold text-white mb-2">
+                    {c.directWhatsApp.title}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm text-slate-300 mb-6 leading-relaxed">
+                    {c.directWhatsApp.subtitle}
                   </p>
-                  <Link 
-                    href={dict.contact.whatsappNumber}
+
+                  <a
+                    href={c.directWhatsApp.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 w-full px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold transition-colors"
+                    className="inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-colors shadow-lg shadow-emerald-500/20"
                   >
-                    <MessageCircle className="w-5 h-5" />
-                    <span>WhatsApp</span>
-                  </Link>
+                    <MessageCircle className="w-4 h-4 fill-slate-950" />
+                    <span>{c.directWhatsApp.buttonText}</span>
+                  </a>
                 </div>
-              </div>
-              
+              </SectionWrapper>
+
+              <SectionWrapper delay={0.2}>
+                {/* What Happens Next */}
+                <div className="glass-card rounded-3xl p-8 border border-white/[0.08] space-y-4">
+                  <h3 className="text-base font-bold text-white uppercase tracking-wider text-slate-300">
+                    {c.whatHappensNext.title}
+                  </h3>
+
+                  <div className="space-y-3">
+                    {c.whatHappensNext.steps.map((step, idx) => (
+                      <div key={idx} className="flex items-start gap-3 text-xs sm:text-sm text-slate-300">
+                        <div className="w-5 h-5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                          {idx + 1}
+                        </div>
+                        <span className="leading-relaxed">{step}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </SectionWrapper>
+
+              <SectionWrapper delay={0.3}>
+                {/* Office & Direct Contact Info */}
+                <div className="p-6 rounded-2xl bg-[#111827]/70 border border-white/[0.06] space-y-3 text-xs sm:text-sm text-slate-400">
+                  <div className="flex items-center gap-3">
+                    <MapPin className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>{dict.footer.contact.location}</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Mail className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>{dict.footer.contact.email}</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Clock className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>{isRtl ? 'الأحد إلى الخميس: 9 ص – 6 م' : 'Sun – Thu: 9 AM – 6 PM'}</span>
+                  </div>
+                </div>
+              </SectionWrapper>
             </div>
-          </SectionWrapper>
-        </div>
-      </section>
+          </div>
+        </section>
+      </main>
 
       <MarketingFooter dict={dict} />
-    </main>
+    </div>
   );
 }
+

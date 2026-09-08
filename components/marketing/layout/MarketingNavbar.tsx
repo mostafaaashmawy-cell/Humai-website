@@ -4,13 +4,15 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, Menu, X } from 'lucide-react';
+import { Menu, X, ArrowRight, ArrowLeft } from 'lucide-react';
 import type { SiteDictionary } from '@/lib/i18n/types';
+import { HumAiLogo } from '@/components/common/HumAiLogo';
 
 export function MarketingNavbar({ dict }: { dict: SiteDictionary }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const isRtl = dict.dir === 'rtl';
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -19,56 +21,42 @@ export function MarketingNavbar({ dict }: { dict: SiteDictionary }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu on route change
-  useEffect(() => { setMobileMenuOpen(false); }, [pathname]);
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
 
   const switchLocale = dict.locale === 'ar' ? 'en' : 'ar';
-  // Replace /ar or /en prefix in current path
-  const switchHref = pathname.replace(/^\/(ar|en)/, `/${switchLocale}`);
-
-  const homeHref = dict.locale === 'ar' ? '/ar' : '/en';
-  const ctaHref = dict.locale === 'ar' ? '/ar/contact' : '/en/contact';
+  const switchHref = pathname.replace(/^\/(ar|en)/, `/${switchLocale}`) || `/${switchLocale}/`;
+  const homeHref = `/${dict.locale}/`;
+  const startHref = `/${dict.locale}/contact/`;
+  const demoHref = `/${dict.locale}/contact/?type=demo`;
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#05070D]/90 backdrop-blur-xl border-b border-white/[0.06] shadow-lg shadow-black/40 py-3'
+          ? 'bg-[#0B0F19]/90 backdrop-blur-xl border-b border-white/[0.07] shadow-xl shadow-black/40 py-3'
           : 'bg-transparent py-5'
       }`}
       dir={dict.dir}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4">
+          {/* Official Brand Logo */}
+          <HumAiLogo variant="dark" href={homeHref} className="h-8 sm:h-9 w-auto" />
 
-          {/* Logo */}
-          <Link href={homeHref} className="flex items-center gap-2.5 group shrink-0">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-cyan-400 to-violet-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform duration-200">
-              <Sparkles className="w-4 h-4 text-white" />
-            </div>
-            <div className="flex flex-col leading-none">
-              <span className="text-xl font-bold tracking-tight">
-                <span className="text-white">Hum</span>
-                <span className="bg-gradient-to-r from-cyan-400 to-violet-500 bg-clip-text text-transparent">Ai</span>
-              </span>
-              <span className="text-[10px] text-[#4B5567] font-medium tracking-wide hidden sm:block">
-                {dict.nav.logoTagline}
-              </span>
-            </div>
-          </Link>
-
-          {/* Desktop Nav — pill shaped */}
-          <nav className="hidden lg:flex items-center gap-1 bg-[#0D1117]/80 backdrop-blur-md border border-white/[0.06] rounded-full p-1.5">
+          {/* Desktop Navigation */}
+          <nav className="hidden xl:flex items-center gap-1 bg-[#111827]/80 backdrop-blur-md border border-white/[0.07] rounded-full px-3 py-1.5 shadow-inner">
             {dict.nav.links.map((link) => {
-              const isActive = pathname === link.href || (link.href !== homeHref && pathname.startsWith(link.href));
+              const isActive = pathname === link.href || (link.href !== `/${dict.locale}/` && pathname.startsWith(link.href));
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 whitespace-nowrap ${
                     isActive
-                      ? 'bg-gradient-to-r from-cyan-400/10 to-violet-500/10 text-cyan-400 border border-cyan-400/20'
-                      : 'text-[#94A3B8] hover:text-white border border-transparent'
+                      ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                      : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
                   }`}
                 >
                   {link.label}
@@ -77,40 +65,49 @@ export function MarketingNavbar({ dict }: { dict: SiteDictionary }) {
             })}
           </nav>
 
-          {/* Desktop Action Buttons */}
-          <div className="hidden md:flex items-center gap-3 shrink-0">
+          {/* Action CTAs & Language Switcher */}
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             {/* Language Switcher */}
             <Link
               href={switchHref}
-              className="border border-white/10 bg-white/5 hover:bg-white/10 text-sm font-semibold px-3 py-1.5 rounded-lg text-white transition-colors"
-              aria-label={dict.locale === 'ar' ? 'Switch to English' : 'التبديل للعربية'}
+              className="px-2.5 py-1 rounded-lg text-xs font-semibold border border-white/[0.1] bg-white/[0.04] text-slate-200 hover:text-white hover:border-emerald-500/40 hover:bg-emerald-500/10 transition-all"
+              aria-label={`Switch to ${dict.nav.switchLocale}`}
             >
-              {dict.locale === 'ar' ? 'EN' : 'AR'}
+              {dict.nav.switchLocale}
             </Link>
 
+            {/* Secondary CTA */}
             <Link
-              href={ctaHref}
-              className="btn-gradient px-5 py-2 rounded-xl text-sm font-bold text-white shadow-md shadow-cyan-500/20 glow-pulse"
+              href={demoHref}
+              className="btn-brand-secondary text-xs py-2 px-4 rounded-xl"
             >
-              {dict.nav.cta}
+              {dict.nav.ctaSecondary}
+            </Link>
+
+            {/* Primary CTA */}
+            <Link
+              href={startHref}
+              className="btn-brand-primary text-xs py-2 px-4 rounded-xl"
+            >
+              <span>{dict.nav.ctaPrimary}</span>
             </Link>
           </div>
 
-          {/* Mobile Menu Toggle */}
-          <div className="flex md:hidden items-center gap-2">
-            {/* Mobile Language Switcher */}
+          {/* Mobile Menu & Language Toggle */}
+          <div className="flex lg:hidden items-center gap-2">
             <Link
               href={switchHref}
-              className="border border-white/10 bg-white/5 text-xs font-semibold px-2.5 py-1.5 rounded-lg text-white"
+              className="px-2.5 py-1.5 text-xs font-semibold border border-white/10 bg-white/5 rounded-lg text-slate-200"
             >
-              {dict.locale === 'ar' ? 'EN' : 'AR'}
+              {dict.nav.switchLocale}
             </Link>
+
             <button
-              className="p-2 text-white/80 hover:text-white rounded-lg hover:bg-white/5"
-              onClick={() => setMobileMenuOpen((v) => !v)}
-              aria-label="Toggle menu"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-2 text-slate-200 hover:text-white rounded-lg hover:bg-white/5 transition-colors"
+              aria-label="Toggle Navigation Menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
@@ -120,37 +117,48 @@ export function MarketingNavbar({ dict }: { dict: SiteDictionary }) {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute top-full left-0 right-0 bg-[#05070D]/95 backdrop-blur-xl border-b border-white/[0.06] overflow-hidden md:hidden shadow-2xl"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: 'easeInOut' }}
+            className="lg:hidden border-b border-white/[0.08] bg-[#0B0F19]/98 backdrop-blur-2xl px-6 py-6 space-y-4"
           >
-            <div className="max-w-7xl mx-auto px-4 py-5 flex flex-col gap-1" dir={dict.dir}>
+            <nav className="flex flex-col space-y-2">
               {dict.nav.links.map((link) => {
                 const isActive = pathname === link.href;
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`block px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
+                    className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                       isActive
-                        ? 'bg-gradient-to-r from-cyan-400/10 to-violet-500/10 text-cyan-400 border border-cyan-400/20'
-                        : 'text-[#94A3B8] hover:text-white hover:bg-white/5'
+                        ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                        : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
                     }`}
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+                    {isRtl ? (
+                      <ArrowLeft className="w-4 h-4 text-slate-500" />
+                    ) : (
+                      <ArrowRight className="w-4 h-4 text-slate-500" />
+                    )}
                   </Link>
                 );
               })}
-              <div className="h-px bg-white/[0.06] my-3" />
+            </nav>
+
+            <div className="pt-4 border-t border-white/[0.08] flex flex-col gap-3">
               <Link
-                href={ctaHref}
-                onClick={() => setMobileMenuOpen(false)}
-                className="btn-gradient w-full text-center py-3 rounded-xl text-sm font-bold text-white shadow-lg"
+                href={startHref}
+                className="btn-brand-primary w-full text-center text-sm py-3"
               >
-                {dict.nav.cta}
+                {dict.nav.ctaPrimary}
+              </Link>
+              <Link
+                href={demoHref}
+                className="btn-brand-secondary w-full text-center text-sm py-3"
+              >
+                {dict.nav.ctaSecondary}
               </Link>
             </div>
           </motion.div>
@@ -159,3 +167,5 @@ export function MarketingNavbar({ dict }: { dict: SiteDictionary }) {
     </header>
   );
 }
+
+export default MarketingNavbar;

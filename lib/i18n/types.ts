@@ -1,216 +1,467 @@
 export type Locale = 'ar' | 'en';
 
 export interface NavLink {
-  href: string;
   label: string;
-}
-
-export interface HeroContent {
-  eyebrow: string;
-  h1: string;
-  subhead: string;
-  cta1: string;
-  cta2: string;
-  trustBadges: string[];
-}
-
-export interface StatItem {
-  value: string;
-  description: string;
-  isNumber?: boolean;
-  numericValue?: number;
-}
-
-export interface PillarItem {
-  number: string;
-  title: string;
-  description: string;
-  footerText: string;
-  footerHref?: string;
-  badge?: string;
-}
-
-export interface StepItem {
-  number: string;
-  title: string;
-  description: string;
-}
-
-export interface TestimonialItem {
-  quote: string;
-  initials: string;
-  name: string;
-  role: string;
-  isPilot?: boolean;
-}
-
-export interface FAQItem {
-  question: string;
-  answer: string;
-}
-
-export interface ComparisonRow {
-  criteria: string;
-  excel: string;
-  legacy: string;
-  humai: string;
-}
-
-export interface BlueprintItem {
-  title: string;
-  benefit: string;
-  features: string[];
-  icon: string;
-}
-
-export interface PricingPlan {
-  name: string;
-  subtitle: string;
-  cta: string;
-  ctaHref: string;
-  isPopular?: boolean;
-}
-
-export interface PricingFeature {
-  name: string;
-  starter: string;
-  growth: string;
-  enterprise: string;
-}
-
-export interface SecurityPillar {
-  title: string;
-  description: string;
+  href: string;
 }
 
 export interface SiteDictionary {
   locale: Locale;
   dir: 'rtl' | 'ltr';
-  // Layout
+
+  // Navigation
   nav: {
-    logo: string;
-    logoTagline: string;
     links: NavLink[];
-    login: string;
-    cta: string;
+    ctaPrimary: string;
+    ctaSecondary: string;
+    switchLocale: string;
   };
+
+  // Footer
   footer: {
     tagline: string;
-    quickLinksTitle: string;
+    productTitle: string;
+    solutionsTitle: string;
+    resourcesTitle: string;
+    companyTitle: string;
     legalTitle: string;
-    legalLinks: string[];
     contactTitle: string;
-    email: string;
-    phone: string;
-    location: string;
-    bookDemo: string;
     copyright: string;
     statusText: string;
+    links: {
+      platform: string;
+      aiAssistant: string;
+      features: string;
+      blueprints: string;
+      pricing: string;
+      solutions: string;
+      security: string;
+      resources: string;
+      contact: string;
+      privacy: string;
+      terms: string;
+    };
+    contact: {
+      email: string;
+      whatsapp: string;
+      location: string;
+    };
   };
-  // Home Page
+
+  // Shared
+  shared: {
+    badge: string;
+    startTrial: string;
+    bookDemo: string;
+    learnMore: string;
+    viewPlatform: string;
+    viewAiAssistant: string;
+    viewBlueprints: string;
+    viewPricing: string;
+    readMore: string;
+    faqTitle: string;
+    faqSubtitle: string;
+    faqItems: { q: string; a: string }[];
+    proofComingSoon: string;
+    mentalModel: {
+      step1: string;
+      step2: string;
+      step3: string;
+      step4: string;
+    };
+  };
+
+  // 1. Home Page
   home: {
     meta: { title: string; description: string };
-    hero: HeroContent;
-    stats: {
-      sectionTitle: string;
-      sectionSubtitle: string;
-      items: StatItem[];
+    hero: {
+      eyebrow: string;
+      h1: string;
+      subhead: string;
+      ctaPrimary: string;
+      ctaSecondary: string;
+      trustBadges: string[];
+    };
+    valueStrip: string[];
+    problem: {
+      badge: string;
+      title: string;
+      subtitle: string;
+      items: { title: string; description: string }[];
+    };
+    differentiator: {
+      badge: string;
+      title: string;
+      subtitle: string;
+      layers: {
+        number: string;
+        name: string;
+        description: string;
+        features: string[];
+      }[];
+    };
+    aiTeaser: {
+      badge: string;
+      title: string;
+      subtitle: string;
+      highlight: string;
+      scenarios: {
+        title: string;
+        userMessage: string;
+        aiResponse: string;
+        actionState?: string;
+      }[];
+      cta: string;
+    };
+    productOverview: {
+      badge: string;
+      title: string;
+      subtitle: string;
+      pillars: {
+        id: string;
+        title: string;
+        description: string;
+        capabilities: string[];
+        linkText: string;
+        href: string;
+      }[];
+    };
+    productExperience: {
+      badge: string;
+      title: string;
+      subtitle: string;
+      screens: {
+        name: string;
+        subtitle: string;
+        features: string[];
+      }[];
+    };
+    blueprintsTeaser: {
+      badge: string;
+      title: string;
+      subtitle: string;
+      description: string;
+      highlightList: string[];
+      cta: string;
+    };
+    whoItsFor: {
+      badge: string;
+      title: string;
+      subtitle: string;
+      roles: {
+        role: string;
+        quote: string;
+        description: string;
+        benefit: string;
+      }[];
+    };
+    beforeAfter: {
+      badge: string;
+      title: string;
+      subtitle: string;
+      before: {
+        label: string;
+        items: string[];
+      };
+      after: {
+        label: string;
+        items: string[];
+      };
+    };
+    pricingPreview: {
+      badge: string;
+      title: string;
+      subtitle: string;
+      coreTitle: string;
+      corePrice: string;
+      corePeriod: string;
+      blueprintsTitle: string;
+      blueprintsPrice: string;
+      aiTitle: string;
+      aiPrice: string;
+      aiPeriod: string;
+      cta: string;
+    };
+    securityTeaser: {
+      badge: string;
+      title: string;
+      subtitle: string;
+      points: { title: string; desc: string }[];
+      cta: string;
+    };
+    finalCta: {
+      title: string;
+      subtitle: string;
+      ctaPrimary: string;
+      ctaSecondary: string;
+    };
+  };
+
+  // 2. Platform Page
+  platform: {
+    meta: { title: string; description: string };
+    hero: {
+      badge: string;
+      title: string;
+      subtitle: string;
+      ctaPrimary: string;
+      ctaSecondary: string;
     };
     pillars: {
-      badge: string;
+      id: string;
       title: string;
-      subtitle: string;
-      items: PillarItem[];
+      tagline: string;
+      whatIsIt: string;
+      whyItMatters: string;
+      businessBenefit: string;
+      features: string[];
+    }[];
+    capabilities: {
+      title: string;
+      items: { title: string; description: string }[];
     };
-    whatsappDemo: {
+    cta: {
+      title: string;
+      subtitle: string;
+      button: string;
+    };
+  };
+
+  // 3. AI Assistant Page
+  aiAssistant: {
+    meta: { title: string; description: string };
+    hero: {
       badge: string;
       title: string;
       subtitle: string;
-      chatDisclaimer?: string;
+      cta: string;
+      clarification: string;
     };
     howItWorks: {
       badge: string;
       title: string;
-      subtitle: string;
-      steps: StepItem[];
+      steps: { number: string; step: string; detail: string }[];
     };
-    comparison: {
-      badge: string;
+    capabilities: {
       title: string;
       subtitle: string;
-      headers: string[];
-      rows: ComparisonRow[];
+      categories: {
+        name: string;
+        icon: string;
+        queries: string[];
+        sampleDialog: { user: string; ai: string; confirmation?: string };
+      }[];
     };
-    testimonials: {
-      badge: string;
+    security: {
       title: string;
       subtitle: string;
-      items: TestimonialItem[];
-      pilotLabel: string;
+      items: { title: string; description: string }[];
+    };
+    scenarios: {
+      title: string;
+      items: { role: string; situation: string; command: string; result: string }[];
     };
     cta: {
       title: string;
-      description: string;
+      subtitle: string;
       button: string;
     };
   };
-  // Blueprints Page
+
+  // 4. Features Page
+  features: {
+    meta: { title: string; description: string };
+    hero: {
+      badge: string;
+      title: string;
+      subtitle: string;
+    };
+    categories: {
+      id: string;
+      name: string;
+      description: string;
+      items: { title: string; benefit: string; description: string }[];
+    }[];
+    cta: {
+      title: string;
+      button: string;
+    };
+  };
+
+  // 5. Blueprints Page
   blueprints: {
     meta: { title: string; description: string };
-    hero: { title: string; description: string };
-    items: BlueprintItem[];
-    whyTitle: string;
-    whyItems: { title: string; description: string }[];
-    cta: { title: string; description: string; button: string };
+    hero: {
+      badge: string;
+      title: string;
+      subtitle: string;
+      notPdfsNotice: string;
+    };
+    items: {
+      number: string;
+      name: string;
+      problem: string;
+      whatYouLearn: string;
+      operationalOutcome: string;
+      category: string;
+    }[];
+    implementationSteps: {
+      title: string;
+      steps: { step: string; description: string }[];
+    };
+    cta: {
+      title: string;
+      subtitle: string;
+      button: string;
+    };
   };
-  // WhatsApp Assistant Page
-  whatsapp: {
+
+  // 6. Solutions Page
+  solutions: {
     meta: { title: string; description: string };
-    hero: { title: string; description: string };
-    capabilitiesTitle: string;
-    chatDisclaimer?: string;
-    security: { title: string; items: { title: string; description: string }[] };
-    plans: { title: string; items: { plan: string; limit: string }[] };
-    cta: { title: string; description: string; button: string };
+    hero: {
+      badge: string;
+      title: string;
+      subtitle: string;
+    };
+    roles: {
+      id: string;
+      role: string;
+      headline: string;
+      subhead: string;
+      challenges: string[];
+      solutionWithHumai: string[];
+      quote: string;
+    }[];
+    cta: {
+      title: string;
+      button: string;
+    };
   };
-  // Pricing Page
+
+  // 7. Pricing Page
   pricing: {
     meta: { title: string; description: string };
-    hero: { title: string; description: string; badges: string[] };
-    plans: PricingPlan[];
-    features: PricingFeature[];
-    faq: FAQItem[];
-    cta: { title: string; description: string; button: string };
+    hero: {
+      badge: string;
+      title: string;
+      subtitle: string;
+    };
+    corePlan: {
+      badge: string;
+      name: string;
+      price: string;
+      period: string;
+      description: string;
+      includedTitle: string;
+      features: string[];
+      cta: string;
+    };
+    blueprintsPlan: {
+      badge: string;
+      name: string;
+      price: string;
+      description: string;
+      features: string[];
+    };
+    aiAddon: {
+      badge: string;
+      name: string;
+      firstMonth: string;
+      monthlyPrice: string;
+      annualPrice: string;
+      annualSaving: string;
+      description: string;
+      features: string[];
+    };
+    faq: { q: string; a: string }[];
+    cta: {
+      title: string;
+      subtitle: string;
+      button: string;
+    };
   };
-  // Security Page
+
+  // 8. Security Page
   security: {
     meta: { title: string; description: string };
-    hero: { title: string; description: string };
-    pillars: SecurityPillar[];
-    cta: { title: string; description: string; button: string };
+    hero: {
+      badge: string;
+      title: string;
+      subtitle: string;
+      mantra: string;
+    };
+    pillars: {
+      title: string;
+      description: string;
+      points: string[];
+    }[];
+    clarifications: {
+      title: string;
+      items: { claim: string; explanation: string }[];
+    };
+    cta: {
+      title: string;
+      button: string;
+    };
   };
-  // Contact Page
+
+  // 9. Resources Page
+  resources: {
+    meta: { title: string; description: string };
+    hero: {
+      badge: string;
+      title: string;
+      subtitle: string;
+    };
+    categories: {
+      name: string;
+      items: { title: string; type: string; summary: string; tag: string }[];
+    }[];
+    cta: {
+      title: string;
+      button: string;
+    };
+  };
+
+  // 10. Contact Page
   contact: {
     meta: { title: string; description: string };
-    hero: { title: string; description: string };
-    form: {
-      name: string;
-      company: string;
-      email: string;
-      phone: string;
-      employees: string;
-      message: string;
-      submit: string;
+    hero: {
+      badge: string;
+      title: string;
+      subtitle: string;
     };
-    whatsappLabel: string;
-    whatsappNumber: string;
-    benefits: string[];
-  };
-  // Shared
-  shared: {
-    faq: {
-      sectionTitle: string;
-      items: FAQItem[];
+    form: {
+      title: string;
+      subtitle: string;
+      nameLabel: string;
+      namePlaceholder: string;
+      companyLabel: string;
+      companyPlaceholder: string;
+      emailLabel: string;
+      emailPlaceholder: string;
+      phoneLabel: string;
+      phonePlaceholder: string;
+      employeesLabel: string;
+      employeesPlaceholder: string;
+      employeesOptions: string[];
+      needsLabel: string;
+      needsPlaceholder: string;
+      submitButton: string;
+      successTitle: string;
+      successMessage: string;
+    };
+    directWhatsApp: {
+      title: string;
+      subtitle: string;
+      buttonText: string;
+      number: string;
+      link: string;
+    };
+    whatHappensNext: {
+      title: string;
+      steps: string[];
     };
   };
 }
