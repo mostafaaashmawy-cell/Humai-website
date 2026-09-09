@@ -35,7 +35,7 @@ export function PricingTable({ dict }: { dict: SiteDictionary }) {
                 <span className="text-xs text-slate-400 font-bold">{p.corePlan.period}</span>
               </div>
               <p className="text-[11px] text-emerald-400 mt-2 font-medium">
-                {isAr ? 'ØªØ±Ø®ÙŠØµ Ø´Ø§Ù…Ù„ Ù„ÙƒØ§ÙØ© ÙØ±ÙˆØ¹ ÙˆÙ…ÙˆØ¸ÙÙŠ Ø´Ø±ÙƒØªÙƒ' : 'Comprehensive license for all branches & staff'}
+                {isAr ? 'ترخيص شامل لكافة فروع وموظفي شركتك' : 'Comprehensive license for all branches & staff'}
               </p>
             </div>
 
@@ -82,13 +82,13 @@ export function PricingTable({ dict }: { dict: SiteDictionary }) {
                 <span className="text-4xl sm:text-5xl font-extrabold text-emerald-400">{p.blueprintsPlan.price}</span>
               </div>
               <p className="text-[11px] text-slate-400 mt-2 font-medium">
-                {isAr ? 'Ù…Ø¯Ù…Ø¬Ø© ÙˆØªÙØ¹Ù„ ØªÙ„Ù‚Ø§Ø¦ÙŠØ§Ù‹ Ù…Ø¹ Ø­Ø³Ø§Ø¨ Core' : 'Included and active with every Core account'}
+                {isAr ? 'مدمجة وتُفعّل تلقائياً مع حساب Core' : 'Included and active with every Core account'}
               </p>
             </div>
 
             <div className="space-y-3">
               <div className="text-xs font-bold text-slate-200">
-                {isAr ? 'Ø§Ù„Ø£Ù†Ø¸Ù…Ø© Ø§Ù„Ø¥Ø¯Ø§Ø±ÙŠØ© Ø§Ù„Ù…Ø´Ù…ÙˆÙ„Ø©:' : 'Included Management Systems:'}
+                {isAr ? 'الأنظمة الإدارية المشمولة:' : 'Included Management Systems:'}
               </div>
               <ul className="space-y-2.5 text-xs text-slate-300">
                 {p.blueprintsPlan.features.map((f, i) => (
@@ -106,7 +106,7 @@ export function PricingTable({ dict }: { dict: SiteDictionary }) {
               href={`/${dict.locale}/blueprints/`}
               className="btn-brand-secondary w-full text-center text-sm py-3.5 rounded-xl block font-semibold"
             >
-              {isAr ? 'Ø§Ø³ØªÙƒØ´Ù Ø§Ù„Ù€ Blueprints Ø¨Ø§Ù„ØªÙØµÙŠÙ„' : 'Explore All 10 Blueprints'}
+              {isAr ? 'استكشف الـ Blueprints بالتفصيل' : 'Explore All 10 Blueprints'}
             </Link>
           </div>
         </div>
@@ -130,28 +130,28 @@ export function PricingTable({ dict }: { dict: SiteDictionary }) {
             <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs">
               <div className="font-bold text-emerald-300">{p.aiAddon.firstMonth}</div>
               <div className="text-[11px] text-slate-400 mt-0.5">
-                {isAr ? 'Ø¨Ø¯ÙˆÙ† Ø¥Ù„Ø²Ø§Ù… ÙˆØ¨Ø¯ÙˆÙ† Ø®ØµÙ… ØªÙ„Ù‚Ø§Ø¦ÙŠ' : 'No automatic deductions or forced contracts'}
+                {isAr ? 'بدون إلزام وبدون خصم تلقائي' : 'No automatic deductions or forced contracts'}
               </div>
             </div>
 
             {/* Pricing Options */}
             <div className="space-y-3 pt-2 pb-4 border-y border-white/[0.08]">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-400">{isAr ? 'ØªØ¬Ø¯ÙŠØ¯ Ø³Ù†ÙˆÙŠ (Ø§Ù„Ø£ÙØ¶Ù„ Ù‚ÙŠÙ…Ø©):' : 'Annual Renewal (Best Value):'}</span>
+                <span className="text-slate-400">{isAr ? 'تجديد سنوي (الأفضل قيمة):' : 'Annual Renewal (Best Value):'}</span>
                 <span className="font-bold text-white">{p.aiAddon.annualPrice}</span>
               </div>
               <div className="text-[11px] font-bold text-emerald-400 bg-emerald-500/15 px-2.5 py-1 rounded-lg text-center">
                 {p.aiAddon.annualSaving}
               </div>
               <div className="flex items-center justify-between text-xs pt-1">
-                <span className="text-slate-400">{isAr ? 'ØªØ¬Ø¯ÙŠØ¯ Ø´Ù‡Ø±ÙŠ:' : 'Monthly Renewal:'}</span>
+                <span className="text-slate-400">{isAr ? 'تجديد شهري:' : 'Monthly Renewal:'}</span>
                 <span className="text-slate-300 font-mono">{p.aiAddon.monthlyPrice}</span>
               </div>
             </div>
 
             <div className="space-y-3">
               <div className="text-xs font-bold text-slate-200">
-                {isAr ? 'Ù‚Ø¯Ø±Ø§Øª Ø§Ù„Ù…Ø³Ø§Ø¹Ø¯ Ø§Ù„Ø°ÙƒÙŠ:' : 'Assistant Capabilities:'}
+                {isAr ? 'قدرات المساعد الذكي:' : 'Assistant Capabilities:'}
               </div>
               <ul className="space-y-2.5 text-xs text-slate-300">
                 {p.aiAddon.features.map((f, i) => (
@@ -169,7 +169,7 @@ export function PricingTable({ dict }: { dict: SiteDictionary }) {
               href={`/${dict.locale}/contact/?plan=ai`}
               className="btn-brand-primary w-full text-center text-sm py-3.5 rounded-xl block font-bold"
             >
-              {isAr ? 'Ø§Ø¨Ø¯Ø£ ØªØ¬Ø±Ø¨Ø© Ø§Ù„Ù…Ø³Ø§Ø¹Ø¯ Ø§Ù„Ù…Ø¬Ø§Ù†ÙŠØ©' : 'Start Free Assistant Trial'}
+              {isAr ? 'ابدأ تجربة المساعد المجانية' : 'Start Free Assistant Trial'}
             </Link>
           </div>
         </div>
@@ -180,16 +180,14 @@ export function PricingTable({ dict }: { dict: SiteDictionary }) {
         <div className="flex items-center gap-3">
           <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
           <span>
-            {isAr
-              ? 'Ø¶Ù…Ø§Ù† Ø´ÙØ§ÙÙŠØ© ÙƒØ§Ù…Ù„: Ù„Ø§ ØªÙˆØ¬Ø¯ Ø±Ø³ÙˆÙ… Ø®ÙÙŠØ©ØŒ Ù„Ø§ ØªÙˆØ¬Ø¯ Ù…ØµØ§Ø±ÙŠÙ ØªØ±ÙƒÙŠØ¨ØŒ ÙˆÙŠÙ…ÙƒÙ†Ùƒ Ø§Ù„Ø¯ÙØ¹ Ø¹Ø¨Ø± InstaPay Ø£Ùˆ Ø§Ù„ØªØ­ÙˆÙŠÙ„ Ø§Ù„Ø¨Ù†ÙƒÙŠ.'
-              : 'Complete transparency: zero hidden charges, zero setup fees, and payment supported via InstaPay or bank wire.'}
+            {isAr ? 'ضمان شفافية كامل: لا توجد رسوم خفية، لا توجد مصاريف تركيب، ويمكنك الدفع عبر InstaPay أو التحويل البنكي.' : 'Complete transparency: zero hidden charges, zero setup fees, and payment supported via InstaPay or bank wire.'}
           </span>
         </div>
         <Link
           href={`/${dict.locale}/contact/`}
           className="text-emerald-400 hover:text-emerald-300 font-bold whitespace-nowrap flex items-center gap-1"
         >
-          <span>{isAr ? 'Ø§Ø³ØªÙØ³Ø± Ù…Ù† ÙØ±ÙŠÙ‚ Ø§Ù„Ù…Ø¨ÙŠØ¹Ø§Øª' : 'Talk to Sales'}</span>
+          <span>{isAr ? 'استفسر من فريق المبيعات' : 'Talk to Sales'}</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>

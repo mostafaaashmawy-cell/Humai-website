@@ -91,10 +91,10 @@ export default async function PlatformPage({ params }: { params: Promise<{ local
             <SectionWrapper>
               <div className="text-center max-w-3xl mx-auto mb-10">
                 <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">
-                  {isRtl ? 'ØªØ¬Ø±Ø¨Ø© Ø§Ø³ØªØ®Ø¯Ø§Ù… ÙˆØ§Ù‚Ø¹ÙŠØ©' : 'Live Product Interface'}
+                  {isRtl ? 'تجربة استخدام واقعية' : 'Live Product Interface'}
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-bold text-white mt-2">
-                  {isRtl ? 'Ø´Ø§Ù‡Ø¯ Ø§Ù„Ù…Ù†ØµØ© Ø£Ø«Ù†Ø§Ø¡ Ø§Ù„Ø¹Ù…Ù„' : 'See The Platform in Action'}
+                  {isRtl ? 'شاهد المنصة أثناء العمل' : 'See The Platform in Action'}
                 </h2>
               </div>
               <DashboardMockup dict={dict} />
@@ -136,14 +136,14 @@ export default async function PlatformPage({ params }: { params: Promise<{ local
                         <div className="space-y-4 pt-2 text-sm sm:text-base text-slate-300 leading-relaxed">
                           <div>
                             <span className="font-bold text-white block mb-1">
-                              {isRtl ? 'Ù…Ø§ Ù‡ÙˆØŸ' : 'What is it?'}
+                              {isRtl ? 'ما هو؟' : 'What is it?'}
                             </span>
                             <p>{pillar.whatIsIt}</p>
                           </div>
 
                           <div>
                             <span className="font-bold text-white block mb-1">
-                              {isRtl ? 'Ù„Ù…Ø§Ø°Ø§ ÙŠÙ‡Ù… Ø¹Ù…Ù„ÙƒØŸ' : 'Why it matters:'}
+                              {isRtl ? 'لماذا يهم عملك؟' : 'Why it matters:'}
                             </span>
                             <p>{pillar.whyItMatters}</p>
                           </div>
@@ -154,7 +154,7 @@ export default async function PlatformPage({ params }: { params: Promise<{ local
                           <Zap className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                           <div className="text-xs sm:text-sm">
                             <span className="font-bold text-emerald-400">
-                              {isRtl ? 'Ø§Ù„Ø£Ø«Ø± Ø§Ù„Ù…Ø¨Ø§Ø´Ø± Ø¹Ù„Ù‰ Ø§Ù„Ø¨ÙŠØ²Ù†Ø³: ' : 'Direct Business Impact: '}
+                              {isRtl ? 'الأثر المباشر على البيزنس: ' : 'Direct Business Impact: '}
                             </span>
                             <span className="text-slate-200">{pillar.businessBenefit}</span>
                           </div>
@@ -165,7 +165,7 @@ export default async function PlatformPage({ params }: { params: Promise<{ local
                       <div className={`lg:col-span-5 ${!isEven ? 'lg:order-1' : ''}`}>
                         <div className="bg-[#111827]/80 rounded-2xl p-6 sm:p-8 border border-white/[0.08] shadow-inner space-y-4">
                           <h4 className="text-sm font-bold uppercase tracking-wider text-slate-400">
-                            {isRtl ? 'Ø§Ù„Ù‚Ø¯Ø±Ø§Øª ÙˆØ§Ù„ÙˆØ¸Ø§Ø¦Ù Ø§Ù„Ù…Ø´Ù…ÙˆÙ„Ø©' : 'Included Capabilities'}
+                            {isRtl ? 'القدرات والوظائف المشمولة' : 'Included Capabilities'}
                           </h4>
                           <ul className="space-y-3">
                             {pillar.features.map((feat, fIdx) => (
@@ -193,7 +193,7 @@ export default async function PlatformPage({ params }: { params: Promise<{ local
             <SectionWrapper>
               <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
                 <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">
-                  {isRtl ? 'Ø¨Ù†ÙŠØ© ØªØ­ØªÙŠØ© Ø³Ø­Ø§Ø¨ÙŠØ©' : 'Cloud Infrastructure'}
+                  {isRtl ? 'بنية تحتية سحابية' : 'Cloud Infrastructure'}
                 </span>
                 <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
                   {p.capabilities.title}

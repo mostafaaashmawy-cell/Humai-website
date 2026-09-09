@@ -55,10 +55,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
                 {/* Main H1 Headline */}
                 <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.15]">
-                  {h.hero.h1.includes('Ø§Ù„Ù‚Ø¯ÙŠÙ…Ø©') ? (
+                  {h.hero.h1.includes('القديمة') ? (
                     <>
-                      Ø¨Ø·Ù‘Ù„ ØªØ¯ÙŠØ± Ø´Ø±ÙƒØªÙƒ{' '}
-                      <span className="gradient-green">Ø¨Ø§Ù„Ø·Ø±ÙŠÙ‚Ø© Ø§Ù„Ù‚Ø¯ÙŠÙ…Ø©.</span>
+                      بطّل تدير شركتك{' '}
+                      <span className="gradient-green">بالطريقة القديمة.</span>
                     </>
                   ) : h.hero.h1.includes('old way') ? (
                     <>
@@ -432,14 +432,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4">
                       <div className="p-4 rounded-xl bg-[#111827] border border-white/[0.06]">
                         <div className="text-[11px] text-slate-400">{h.pricingPreview.coreTitle}</div>
-                        <div className="text-xl font-bold text-white mt-1">{h.pricingPreview.corePrice} Ø¬.Ù…</div>
+                        <div className="text-xl font-bold text-white mt-1">{h.pricingPreview.corePrice} {isRtl ? 'ج.م' : 'EGP'}</div>
                         <div className="text-[10px] text-slate-500">{h.pricingPreview.corePeriod}</div>
                       </div>
 
                       <div className="p-4 rounded-xl bg-[#111827] border border-white/[0.06]">
                         <div className="text-[11px] text-slate-400">{h.pricingPreview.blueprintsTitle}</div>
                         <div className="text-xl font-bold text-emerald-400 mt-1">{h.pricingPreview.blueprintsPrice}</div>
-                        <div className="text-[10px] text-slate-500">Ù…Ø´Ù…ÙˆÙ„Ø© Ø¨Ø§Ù„ÙƒØ§Ù…Ù„</div>
+                        <div className="text-[10px] text-slate-500">{isRtl ? 'مشمولة بالكامل' : 'Included'}</div>
                       </div>
 
                       <div className="p-4 rounded-xl bg-[#111827] border border-white/[0.06]">
@@ -452,7 +452,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
                   <div className="lg:col-span-5 flex flex-col items-center justify-center text-center p-6 rounded-2xl bg-[#0B0F19] border border-white/[0.06] space-y-4">
                     <div className="text-xs text-slate-400">
-                      ØªØ±Ø®ÙŠØµ Ø³Ù†ÙˆÙŠ Ø´Ø§Ù…Ù„ ÙˆØ¨Ø¯ÙˆÙ† Ù…ØµØ§Ø±ÙŠÙ ØªØ±ÙƒÙŠØ¨ Ø£Ùˆ Ø´Ø±ÙˆØ· Ø®ÙÙŠØ©
+                      {isRtl ? 'ترخيص سنوي شامل وبدون مصاريف تركيب أو شروط خفية' : 'Comprehensive annual license with zero setup fees or hidden clauses'}
                     </div>
                     <Link
                       href={`/${locale}/pricing/`}

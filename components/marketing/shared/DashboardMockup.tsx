@@ -1,21 +1,19 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MapPin, DollarSign, CheckCircle, TrendingUp, FileSpreadsheet, Smartphone } from 'lucide-react';
 import type { SiteDictionary } from '@/lib/i18n/types';
 
-
-
 export function DashboardMockup({ dict }: { dict: SiteDictionary }) {
   const [activeTab, setActiveTab] = useState<'attendance' | 'payroll' | 'mobile' | 'targets'>('attendance');
   const isAr = dict.locale === 'ar';
 
   const tabs = [
-    { id: 'attendance', label: isAr ? 'Ù…Ø±Ø§Ù‚Ø¨Ø© Ø§Ù„Ø­Ø¶ÙˆØ± ÙˆØ§Ù„Ù€ Geofence' : 'Live Geofenced Attendance', icon: MapPin },
-    { id: 'payroll', label: isAr ? 'Ù…Ø­Ø±Ùƒ Ù…Ø³ÙŠØ±Ø§Øª Ø§Ù„Ø±ÙˆØ§ØªØ¨' : 'Automated Payroll Engine', icon: DollarSign },
-    { id: 'mobile', label: isAr ? 'Ø¨ÙˆØ§Ø¨Ø© Ø§Ù„Ù…ÙˆØ¸Ù (PWA)' : 'Employee Mobile App', icon: Smartphone },
-    { id: 'targets', label: isAr ? 'Ù…Ø¤Ø´Ø±Ø§Øª Ø§Ù„Ø£Ø¯Ø§Ø¡ ÙˆØ§Ù„ØªØ§Ø±Ø¬Øª' : 'Targets & KPIs', icon: TrendingUp },
+    { id: 'attendance', label: isAr ? 'مراقبة الحضور والـ Geofence' : 'Live Geofenced Attendance', icon: MapPin },
+    { id: 'payroll', label: isAr ? 'محرك مسيرات الرواتب' : 'Automated Payroll Engine', icon: DollarSign },
+    { id: 'mobile', label: isAr ? 'بوابة الموظف (PWA)' : 'Employee Mobile App', icon: Smartphone },
+    { id: 'targets', label: isAr ? 'مؤشرات الأداء والتارجت' : 'Targets & KPIs', icon: TrendingUp },
   ];
 
   return (
@@ -54,7 +52,7 @@ export function DashboardMockup({ dict }: { dict: SiteDictionary }) {
           </div>
           <div className="flex items-center gap-3 text-slate-400">
             <span className="text-[11px] bg-emerald-500/15 text-emerald-400 font-bold px-2 py-0.5 rounded">
-              {isAr ? 'Ø¨ÙŠØ§Ù†Ø§Øª Ø­ÙŠØ©' : 'Live Telemetry'}
+              {isAr ? 'بيانات حية' : 'Live Telemetry'}
             </span>
           </div>
         </div>
@@ -73,39 +71,63 @@ export function DashboardMockup({ dict }: { dict: SiteDictionary }) {
               {/* Branch Stats Row */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="bg-[#161F2E] border border-white/[0.06] rounded-2xl p-4">
-                  <div className="text-slate-400 text-xs mb-1">{isAr ? 'Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ø­Ø¶ÙˆØ± Ø§Ù„ÙŠÙˆÙ…' : 'Total Present'}</div>
+                  <div className="text-slate-400 text-xs mb-1">{isAr ? 'إجمالي الحضور اليوم' : 'Total Present'}</div>
                   <div className="text-2xl font-bold text-white">94.2%</div>
-                  <div className="text-[11px] text-emerald-400 mt-1">48 / 51 {isAr ? 'Ù…ÙˆØ¸Ù' : 'Staff'}</div>
+                  <div className="text-[11px] text-emerald-400 mt-1">48 / 51 {isAr ? 'موظف' : 'Staff'}</div>
                 </div>
                 <div className="bg-[#161F2E] border border-white/[0.06] rounded-2xl p-4">
-                  <div className="text-slate-400 text-xs mb-1">{isAr ? 'Ø§Ù„Ø­Ø¶ÙˆØ± ÙÙŠ Ø§Ù„Ù…ÙˆØ¹Ø¯' : 'On Time'}</div>
+                  <div className="text-slate-400 text-xs mb-1">{isAr ? 'الحضور في الموعد' : 'On Time'}</div>
                   <div className="text-2xl font-bold text-emerald-400">45</div>
-                  <div className="text-[11px] text-slate-400 mt-1">{isAr ? 'Ø³Ø¬Ù„ÙˆØ§ Ù‚Ø¨Ù„ 9:00' : 'Before 9:00 AM'}</div>
+                  <div className="text-[11px] text-slate-400 mt-1">{isAr ? 'سجلوا قبل 9:00' : 'Before 9:00 AM'}</div>
                 </div>
                 <div className="bg-[#161F2E] border border-white/[0.06] rounded-2xl p-4">
-                  <div className="text-slate-400 text-xs mb-1">{isAr ? 'ØªØ£Ø®ÙŠØ±Ø§Øª Ù…Ø±ØµÙˆØ¯Ø©' : 'Late Check-ins'}</div>
+                  <div className="text-slate-400 text-xs mb-1">{isAr ? 'تأخيرات مرصودة' : 'Late Check-ins'}</div>
                   <div className="text-2xl font-bold text-amber-400">3</div>
-                  <div className="text-[11px] text-amber-400/80 mt-1">{isAr ? 'Ù…ØªÙˆØ³Ø· 18 Ø¯Ù‚ÙŠÙ‚Ø©' : 'Avg 18 mins'}</div>
+                  <div className="text-[11px] text-amber-400/80 mt-1">{isAr ? 'متوسط 18 دقيقة' : 'Avg 18 mins'}</div>
                 </div>
                 <div className="bg-[#161F2E] border border-white/[0.06] rounded-2xl p-4">
-                  <div className="text-slate-400 text-xs mb-1">{isAr ? 'Ù†Ø·Ø§Ù‚ Ø§Ù„Ù€ GPS' : 'GPS Verification'}</div>
+                  <div className="text-slate-400 text-xs mb-1">{isAr ? 'نطاق الـ GPS' : 'GPS Verification'}</div>
                   <div className="text-2xl font-bold text-emerald-400">100%</div>
-                  <div className="text-[11px] text-emerald-400 mt-1">{isAr ? 'Ø¯Ø§Ø®Ù„ Ø§Ù„Ù…Ø­ÙŠØ· Ø§Ù„Ù…Ø¹ØªÙ…Ø¯' : 'Within Geofence'}</div>
+                  <div className="text-[11px] text-emerald-400 mt-1">{isAr ? 'داخل المحيط المعتمد' : 'Within Geofence'}</div>
                 </div>
               </div>
 
               {/* Live Attendance Table */}
               <div className="bg-[#111827] border border-white/[0.06] rounded-2xl overflow-hidden">
                 <div className="px-5 py-3.5 border-b border-white/[0.06] flex items-center justify-between text-xs font-bold text-slate-300">
-                  <span>{isAr ? 'Ø³Ø¬Ù„ Ø§Ù„Ø­Ø¶ÙˆØ± Ø§Ù„Ù„Ø­Ø¸ÙŠ â€” ÙØ±Ø¹ Ø§Ù„Ù‚Ø§Ù‡Ø±Ø© Ø§Ù„Ø¬Ø¯ÙŠØ¯Ø©' : 'Live Stream â€” New Cairo Branch'}</span>
+                  <span>{isAr ? 'سجل الحضور اللحظي — فرع القاهرة الجديدة' : 'Live Stream — New Cairo Branch'}</span>
                   <span className="text-slate-500 font-normal">Geofence Radius: 60m</span>
                 </div>
                 <div className="divide-y divide-white/[0.04] text-xs">
                   {[
-                    { name: 'Ø£Ø­Ù…Ø¯ Ø¹Ø§Ø¯Ù„ Ù…Ø­Ù…ÙˆØ¯', role: 'Ù…Ø¯ÙŠØ± Ù…Ø¨ÙŠØ¹Ø§Øª', time: '08:54 Øµ', status: 'Ø­Ø§Ø¶Ø± (GPS)', color: 'text-emerald-400 bg-emerald-500/10' },
-                    { name: 'Ø³Ø§Ø±Ø© Ø¥Ø¨Ø±Ø§Ù‡ÙŠÙ… Ø®Ù„ÙŠÙ„', role: 'Ù…Ø³Ø¤ÙˆÙ„Ø© Ø¯Ø¹Ù… ÙÙ†ÙŠ', time: '08:58 Øµ', status: 'Ø­Ø§Ø¶Ø± (GPS)', color: 'text-emerald-400 bg-emerald-500/10' },
-                    { name: 'ÙƒØ±ÙŠÙ… Ø¹Ø¨Ø¯ Ø§Ù„Ø¹Ø²ÙŠØ²', role: 'Ù…Ø´Ø±Ù ØªØ´ØºÙŠÙ„', time: '09:14 Øµ', status: 'Ù…ØªØ£Ø®Ø± 14 Ø¯Ù‚ÙŠÙ‚Ø©', color: 'text-amber-400 bg-amber-500/10' },
-                    { name: 'Ù†ÙˆØ±Ù‡Ø§Ù† Ù…ØµØ·ÙÙ‰', role: 'Ù…Ø­Ø§Ø³Ø¨Ø©', time: '09:02 Øµ', status: 'Ø­Ø§Ø¶Ø± (GPS)', color: 'text-emerald-400 bg-emerald-500/10' },
+                    {
+                      name: isAr ? 'أحمد عادل محمود' : 'Ahmed Adel Mahmoud',
+                      role: isAr ? 'مدير مبيعات' : 'Sales Manager',
+                      time: isAr ? '08:54 ص' : '08:54 AM',
+                      status: isAr ? 'حاضر (GPS)' : 'Present (GPS)',
+                      color: 'text-emerald-400 bg-emerald-500/10',
+                    },
+                    {
+                      name: isAr ? 'سارة إبراهيم خليل' : 'Sara Ibrahim Khalil',
+                      role: isAr ? 'مسؤولة دعم فني' : 'Technical Support',
+                      time: isAr ? '08:58 ص' : '08:58 AM',
+                      status: isAr ? 'حاضر (GPS)' : 'Present (GPS)',
+                      color: 'text-emerald-400 bg-emerald-500/10',
+                    },
+                    {
+                      name: isAr ? 'كريم عبد العزيز' : 'Karim Abdel Aziz',
+                      role: isAr ? 'مشرف تشغيل' : 'Operations Supervisor',
+                      time: isAr ? '09:14 ص' : '09:14 AM',
+                      status: isAr ? 'متأخر 14 دقيقة' : 'Late 14 mins',
+                      color: 'text-amber-400 bg-amber-500/10',
+                    },
+                    {
+                      name: isAr ? 'نورهان مصطفى' : 'Nourhan Mostafa',
+                      role: isAr ? 'محاسبة' : 'Accountant',
+                      time: isAr ? '09:02 ص' : '09:02 AM',
+                      status: isAr ? 'حاضر (GPS)' : 'Present (GPS)',
+                      color: 'text-emerald-400 bg-emerald-500/10',
+                    },
                   ].map((row, i) => (
                     <div key={i} className="px-5 py-3 flex items-center justify-between">
                       <div className="flex items-center gap-3">
@@ -143,19 +165,19 @@ export function DashboardMockup({ dict }: { dict: SiteDictionary }) {
               <div className="bg-[#161F2E] border border-emerald-500/30 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
                   <span className="text-[10px] bg-emerald-500/20 text-emerald-400 font-bold px-2.5 py-0.5 rounded-full uppercase">
-                    {isAr ? 'Ù…Ø³ÙŠØ± Ø´Ù‡Ø± Ø³Ø¨ØªÙ…Ø¨Ø± 2026' : 'September 2026 Payroll Run'}
+                    {isAr ? 'مسير شهر سبتمبر 2026' : 'September 2026 Payroll Run'}
                   </span>
                   <h4 className="text-xl font-bold text-white mt-1">
-                    {isAr ? 'Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ù…Ø³ØªØ­Ù‚Ø§Øª: 284,500 Ø¬.Ù…' : 'Net Disbursal: 284,500 EGP'}
+                    {isAr ? 'إجمالي المستحقات: 284,500 ج.م' : 'Net Disbursal: 284,500 EGP'}
                   </h4>
                   <p className="text-xs text-slate-400 mt-0.5">
-                    {isAr ? 'ØªÙ… ØªØ·Ø¨ÙŠÙ‚ Ø§Ù„ØªØ£Ù…ÙŠÙ†Ø§ØªØŒ Ø§Ù„Ø³Ù„ÙØŒ ÙˆØ§Ù„Ø®ØµÙˆÙ…Ø§Øª Ø¢Ù„ÙŠØ§Ù‹ Ø¨Ù†Ø³Ø¨Ø© Ø¯Ù‚Ø© 100%' : 'Taxes, deductions & advances reconciled automatically'}
+                    {isAr ? 'تم تطبيق التأمينات، السلف، والخصومات آلياً بنسبة دقة 100%' : 'Taxes, deductions & advances reconciled automatically'}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
                   <button className="btn-brand-primary text-xs py-2 px-4 rounded-xl flex items-center gap-2">
                     <FileSpreadsheet className="w-4 h-4" />
-                    <span>{isAr ? 'ØªØµØ¯ÙŠØ± Ø´ÙŠØª InstaPay ÙˆØ§Ù„Ø¨Ù†ÙˆÙƒ' : 'Export InstaPay / Bank File'}</span>
+                    <span>{isAr ? 'تصدير شيت InstaPay والبنوك' : 'Export InstaPay / Bank File'}</span>
                   </button>
                 </div>
               </div>
@@ -164,39 +186,39 @@ export function DashboardMockup({ dict }: { dict: SiteDictionary }) {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="bg-[#111827] border border-white/[0.06] rounded-2xl p-4 text-xs space-y-2.5">
                   <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
-                    <span className="font-bold text-white">Ø£Ø­Ù…Ø¯ Ø¹Ø§Ø¯Ù„ Ù…Ø­Ù…ÙˆØ¯ (Ù…Ø¯ÙŠØ± Ù…Ø¨ÙŠØ¹Ø§Øª)</span>
-                    <span className="text-emerald-400 font-bold">ØµØ§ÙÙŠ: 18,750 Ø¬.Ù…</span>
+                    <span className="font-bold text-white">{isAr ? 'أحمد عادل محمود (مدير مبيعات)' : 'Ahmed Adel Mahmoud (Sales Mgr)'}</span>
+                    <span className="text-emerald-400 font-bold">{isAr ? 'صافي: 18,750 ج.م' : 'Net: 18,750 EGP'}</span>
                   </div>
                   <div className="flex justify-between text-slate-400">
-                    <span>Ø§Ù„Ø±Ø§ØªØ¨ Ø§Ù„Ø£Ø³Ø§Ø³ÙŠ</span>
-                    <span className="text-slate-200">16,000 Ø¬.Ù…</span>
+                    <span>{isAr ? 'الراتب الأساسي' : 'Base Salary'}</span>
+                    <span className="text-slate-200">{isAr ? '16,000 ج.م' : '16,000 EGP'}</span>
                   </div>
                   <div className="flex justify-between text-slate-400">
-                    <span>Ù…ÙƒØ§ÙØ£Ø© ØªØ§Ø±Ø¬Øª (Ù…Ø¹ØªÙ…Ø¯Ø© Ù…Ù† Ø§Ù„Ù…Ø³Ø§Ø¹Ø¯)</span>
-                    <span className="text-emerald-400">+ 3,500 Ø¬.Ù…</span>
+                    <span>{isAr ? 'مكافأة تارجت (معتمدة من المساعد)' : 'Target Bonus (AI Approved)'}</span>
+                    <span className="text-emerald-400">{isAr ? '+ 3,500 ج.م' : '+ 3,500 EGP'}</span>
                   </div>
                   <div className="flex justify-between text-slate-400">
-                    <span>Ø®ØµÙ… ØªØ£Ù…ÙŠÙ†Ø§Øª Ø§Ø¬ØªÙ…Ø§Ø¹ÙŠØ©</span>
-                    <span className="text-red-400">- 750 Ø¬.Ù…</span>
+                    <span>{isAr ? 'خصم تأمينات اجتماعية' : 'Social Insurance Deduction'}</span>
+                    <span className="text-red-400">{isAr ? '- 750 ج.م' : '- 750 EGP'}</span>
                   </div>
                 </div>
 
                 <div className="bg-[#111827] border border-white/[0.06] rounded-2xl p-4 text-xs space-y-2.5">
                   <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
-                    <span className="font-bold text-white">ÙƒØ±ÙŠÙ… Ø¹Ø¨Ø¯ Ø§Ù„Ø¹Ø²ÙŠØ² (Ù…Ø´Ø±Ù ØªØ´ØºÙŠÙ„)</span>
-                    <span className="text-emerald-400 font-bold">ØµØ§ÙÙŠ: 11,200 Ø¬.Ù…</span>
+                    <span className="font-bold text-white">{isAr ? 'كريم عبد العزيز (مشرف تشغيل)' : 'Karim Abdel Aziz (Ops Lead)'}</span>
+                    <span className="text-emerald-400 font-bold">{isAr ? 'صافي: 11,200 ج.م' : 'Net: 11,200 EGP'}</span>
                   </div>
                   <div className="flex justify-between text-slate-400">
-                    <span>Ø§Ù„Ø±Ø§ØªØ¨ Ø§Ù„Ø£Ø³Ø§Ø³ÙŠ</span>
-                    <span className="text-slate-200">12,500 Ø¬.Ù…</span>
+                    <span>{isAr ? 'الراتب الأساسي' : 'Base Salary'}</span>
+                    <span className="text-slate-200">{isAr ? '12,500 ج.م' : '12,500 EGP'}</span>
                   </div>
                   <div className="flex justify-between text-slate-400">
-                    <span>Ø³Ø¯Ø§Ø¯ Ù‚Ø³Ø· Ø³Ù„ÙØ© Ø´Ù‡Ø±ÙŠØ©</span>
-                    <span className="text-amber-400">- 1,000 Ø¬.Ù…</span>
+                    <span>{isAr ? 'سداد قسط سلفة شهرية' : 'Monthly Advance Repayment'}</span>
+                    <span className="text-amber-400">{isAr ? '- 1,000 ج.م' : '- 1,000 EGP'}</span>
                   </div>
                   <div className="flex justify-between text-slate-400">
-                    <span>Ø§Ø³ØªÙ‚Ø·Ø§Ø¹ ØªØ£Ø®ÙŠØ±Ø§Øª (Ù…Ø­ØªØ³Ø¨ Ø¢Ù„ÙŠØ§Ù‹)</span>
-                    <span className="text-red-400">- 300 Ø¬.Ù…</span>
+                    <span>{isAr ? 'استقطاع تأخيرات (محتسب آلياً)' : 'Tardiness Deductions'}</span>
+                    <span className="text-red-400">{isAr ? '- 300 ج.م' : '- 300 EGP'}</span>
                   </div>
                 </div>
               </div>
@@ -216,12 +238,12 @@ export function DashboardMockup({ dict }: { dict: SiteDictionary }) {
               <div className="w-full max-w-[280px] bg-[#0B0F19] border-4 border-[#1F2937] rounded-[36px] p-4 shadow-2xl space-y-4">
                 <div className="flex items-center justify-between text-[10px] text-slate-400 px-2">
                   <span>9:41</span>
-                  <span>5G â€¢ 100%</span>
+                  <span>5G • 100%</span>
                 </div>
 
                 <div className="text-center pt-2">
-                  <div className="text-xs text-slate-400">{isAr ? 'Ù…Ø±Ø­Ø¨Ø§Ù‹ØŒ Ø£Ø­Ù…Ø¯' : 'Welcome, Ahmed'}</div>
-                  <div className="text-base font-bold text-white">{isAr ? 'ÙØ±Ø¹ Ø§Ù„Ù‚Ø§Ù‡Ø±Ø© Ø§Ù„Ø¬Ø¯ÙŠØ¯Ø©' : 'New Cairo Branch'}</div>
+                  <div className="text-xs text-slate-400">{isAr ? 'مرحباً، أحمد' : 'Welcome, Ahmed'}</div>
+                  <div className="text-base font-bold text-white">{isAr ? 'فرع القاهرة الجديدة' : 'New Cairo Branch'}</div>
                 </div>
 
                 {/* Clock In Circle */}
@@ -229,19 +251,19 @@ export function DashboardMockup({ dict }: { dict: SiteDictionary }) {
                   <div className="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/30">
                     <CheckCircle className="w-6 h-6" />
                   </div>
-                  <div className="text-xs font-bold text-white">{isAr ? 'Ø£Ù†Øª Ø¯Ø§Ø®Ù„ Ù†Ø·Ø§Ù‚ Ø§Ù„Ø¹Ù…Ù„' : 'Inside Geofence'}</div>
-                  <div className="text-[10px] text-emerald-400">{isAr ? 'ØªÙ… ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø­Ø¶ÙˆØ± 08:54 Øµ' : 'Clocked in at 08:54 AM'}</div>
+                  <div className="text-xs font-bold text-white">{isAr ? 'أنت داخل نطاق العمل' : 'Inside Geofence'}</div>
+                  <div className="text-[10px] text-emerald-400">{isAr ? 'تم تسجيل الحضور 08:54 ص' : 'Clocked in at 08:54 AM'}</div>
                 </div>
 
                 {/* Quick Tiles */}
                 <div className="grid grid-cols-2 gap-2 text-center text-[10px]">
                   <div className="bg-[#161F2E] p-2.5 rounded-xl border border-white/[0.06]">
-                    <div className="text-slate-400">{isAr ? 'Ø±ØµÙŠØ¯ Ø¥Ø¬Ø§Ø²Ø§ØªÙŠ' : 'Leave Balance'}</div>
-                    <div className="text-sm font-bold text-white mt-0.5">14 {isAr ? 'ÙŠÙˆÙ…' : 'Days'}</div>
+                    <div className="text-slate-400">{isAr ? 'رصيد إجازاتي' : 'Leave Balance'}</div>
+                    <div className="text-sm font-bold text-white mt-0.5">14 {isAr ? 'يوم' : 'Days'}</div>
                   </div>
                   <div className="bg-[#161F2E] p-2.5 rounded-xl border border-white/[0.06]">
-                    <div className="text-slate-400">{isAr ? 'Ø¢Ø®Ø± Ù‚Ø³ÙŠÙ…Ø© Ø±Ø§ØªØ¨' : 'Last Payslip'}</div>
-                    <div className="text-sm font-bold text-emerald-400 mt-0.5">Ø¬Ø§Ù‡Ø²Ø© âœ“</div>
+                    <div className="text-slate-400">{isAr ? 'آخر قسيمة راتب' : 'Last Payslip'}</div>
+                    <div className="text-sm font-bold text-emerald-400 mt-0.5">{isAr ? 'جاهزة ✓' : 'Ready ✓'}</div>
                   </div>
                 </div>
               </div>
@@ -249,21 +271,21 @@ export function DashboardMockup({ dict }: { dict: SiteDictionary }) {
               {/* Details explanation */}
               <div className="space-y-4 max-w-sm text-sm">
                 <h4 className="text-xl font-bold text-white leading-snug">
-                  {isAr ? 'ØªØ·Ø¨ÙŠÙ‚ ÙˆÙŠØ¨ ÙˆÙ…ÙˆØ¨Ø§ÙŠÙ„ Ø®ÙÙŠÙ ÙŠØ­Ø¨Ù‡ Ø§Ù„Ù…ÙˆØ¸ÙÙˆÙ†' : 'Lightweight PWA your team actually loves using'}
+                  {isAr ? 'تطبيق ويب وموبايل خفيف يحبه الموظفون' : 'Lightweight PWA your team actually loves using'}
                 </h4>
                 <p className="text-slate-400 text-xs leading-relaxed">
                   {isAr
-                    ? 'Ø¨Ø¯ÙˆÙ† Ø§Ù„Ø­Ø§Ø¬Ø© Ù„ØªØ­Ù…ÙŠÙ„ ØªØ·Ø¨ÙŠÙ‚Ø§Øª Ø«Ù‚ÙŠÙ„Ø© ØªØ³ØªÙ‡Ù„Ùƒ Ø§Ù„Ø°Ø§ÙƒØ±Ø©. ÙŠÙØªØ­ Ø§Ù„Ù…ÙˆØ¸Ù Ø§Ù„Ø±Ø§Ø¨Ø· Ø¹Ù„Ù‰ Ù…ØªØµÙØ­ Ø§Ù„Ù…ÙˆØ¨Ø§ÙŠÙ„ØŒ ÙˆÙŠØ³Ø¬Ù„ Ø­Ø¶ÙˆØ±Ù‡ Ø¨Ø¶ØºØ·Ø© Ø²Ø± Ø¹Ù†Ø¯Ù…Ø§ ÙŠÙƒÙˆÙ† Ø¯Ø§Ø®Ù„ Ø§Ù„Ù†Ø·Ø§Ù‚ Ø§Ù„Ø¬ØºØ±Ø§ÙÙŠ Ù„Ù„ÙØ±Ø¹.'
+                    ? 'بدون الحاجة لتحميل تطبيقات ثقيلة تستهلك الذاكرة. يفتح الموظف الرابط على متصفح الموبايل، ويسجل حضوره بضغطة زر عندما يكون داخل النطاق الجغرافي للفرع.'
                     : 'Zero heavy app store downloads. Employees open a secure web link, save it to their home screen, and clock in with single-tap GPS validation.'}
                 </p>
                 <div className="space-y-2 text-xs text-slate-300">
                   <div className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>{isAr ? 'Ù…Ù†Ø¹ ØªØ²ÙŠÙŠÙ Ø§Ù„Ù…ÙˆÙ‚Ø¹ Ø§Ù„Ø¬ØºØ±Ø§ÙÙŠ (Mock Location Detection)' : 'Anti-spoofing location protection'}</span>
+                    <span>{isAr ? 'منع تزييف الموقع الجغرافي (Mock Location Detection)' : 'Anti-spoofing location protection'}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>{isAr ? 'Ø·Ù„Ø¨ Ø§Ù„Ø¥Ø¬Ø§Ø²Ø§Øª ÙˆØ§Ù„Ø³Ù„Ù Ù…Ø¨Ø§Ø´Ø±Ø© Ù…Ù† Ø§Ù„Ù‡Ø§ØªÙ' : 'Leave & advance requests in one tap'}</span>
+                    <span>{isAr ? 'طلب الإجازات والسلف مباشرة من الهاتف' : 'Leave & advance requests in one tap'}</span>
                   </div>
                 </div>
               </div>
@@ -281,9 +303,9 @@ export function DashboardMockup({ dict }: { dict: SiteDictionary }) {
             >
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {[
-                  { team: isAr ? 'ÙØ±ÙŠÙ‚ Ù…Ø¨ÙŠØ¹Ø§Øª Ø§Ù„ÙØ±ÙˆØ¹' : 'Retail Sales Team', target: '850,000 Ø¬.Ù…', current: '780,000 Ø¬.Ù…', pct: '91%', status: 'Ø¹Ù„Ù‰ Ø§Ù„Ù…Ø³Ø§Ø±' },
-                  { team: isAr ? 'ÙØ±ÙŠÙ‚ Ø®Ø¯Ù…Ø© Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡' : 'Customer Support', target: '95% Ø±Ø¶Ø§', current: '97.2%', pct: '102%', status: 'ØªØ¬Ø§ÙˆØ² Ø§Ù„Ù‡Ø¯Ù' },
-                  { team: isAr ? 'ÙØ±ÙŠÙ‚ Ø§Ù„ØªØ´ØºÙŠÙ„ ÙˆØ§Ù„Ù…Ø®Ø§Ø²Ù†' : 'Warehouse Ops', target: '99% Ø¯Ù‚Ø© Ø´Ø­Ù†', current: '98.5%', pct: '99%', status: 'Ø¹Ù„Ù‰ Ø§Ù„Ù…Ø³Ø§Ø±' },
+                  { team: isAr ? 'فريق مبيعات الفروع' : 'Retail Sales Team', target: isAr ? '850,000 ج.م' : '850,000 EGP', current: isAr ? '780,000 ج.م' : '780,000 EGP', pct: '91%', status: isAr ? 'على المسار' : 'On Track' },
+                  { team: isAr ? 'فريق خدمة العملاء' : 'Customer Support', target: isAr ? '95% رضا' : '95% CSAT', current: '97.2%', pct: '102%', status: isAr ? 'تجاوز الهدف' : 'Target Exceeded' },
+                  { team: isAr ? 'فريق التشغيل والمخازن' : 'Warehouse Ops', target: isAr ? '99% دقة شحن' : '99% Accuracy', current: '98.5%', pct: '99%', status: isAr ? 'على المسار' : 'On Track' },
                 ].map((kpi, i) => (
                   <div key={i} className="bg-[#161F2E] border border-white/[0.06] rounded-2xl p-4 text-xs space-y-3">
                     <div className="flex items-center justify-between">
@@ -294,7 +316,7 @@ export function DashboardMockup({ dict }: { dict: SiteDictionary }) {
                     </div>
                     <div>
                       <div className="flex justify-between text-[11px] text-slate-400 mb-1">
-                        <span>Ø§Ù„Ù…Ø­Ù‚Ù‚: {kpi.current}</span>
+                        <span>{isAr ? 'المحقق: ' : 'Achieved: '}{kpi.current}</span>
                         <span className="font-bold text-white">{kpi.pct}</span>
                       </div>
                       <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
@@ -313,4 +335,3 @@ export function DashboardMockup({ dict }: { dict: SiteDictionary }) {
 }
 
 export default DashboardMockup;
-
