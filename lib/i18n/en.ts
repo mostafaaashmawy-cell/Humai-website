@@ -68,7 +68,7 @@ export const en: SiteDictionary = {
     faqItems: [
       {
         q: 'Is HumAi just another HR record-keeping tool?',
-        a: 'No. Traditional HR software merely records data. HumAi combines four connected layers: a complete HR system + real-time operations engine + an executive AI assistant on WhatsApp that executes actions + practical downloadable PDF management Blueprints bundled with your plan (3 on Starter, 10 on all other plans).'
+        a: 'No. Traditional HR software merely records data. HumAi combines four connected layers: a complete HR system + real-time operations engine + an executive AI assistant on WhatsApp that executes actions + practical downloadable PDF management Blueprints bundled with your plan (all 10 included in every plan).'
       },
       {
         q: 'How does the AI Assistant ensure financial and payroll accuracy?',
@@ -100,7 +100,7 @@ export const en: SiteDictionary = {
   home: {
     meta: {
       title: 'HumAi | AI-Powered HR & Operations Platform with WhatsApp Assistant',
-      description: 'Unify attendance, shifts, payroll, and field operations in one connected ecosystem. Powered by an executive WhatsApp AI assistant and downloadable PDF management Blueprints (3 or 10 depending on your plan).',
+      description: 'Unify attendance, shifts, payroll, and field operations in one connected ecosystem. Powered by an executive WhatsApp AI assistant and downloadable PDF management Blueprints (all 10 included in every plan).',
     },
     hero: {
       eyebrow: 'The Next Generation of HR & Operations',
@@ -171,7 +171,7 @@ export const en: SiteDictionary = {
         {
           number: '04',
           name: 'PDF Management Blueprints',
-          description: 'The Blueprints are practical, downloadable PDF management guides you apply in your company. They are not features inside the software. Starter includes 3 guides; all other plans include the full set of 10.',
+          description: 'The Blueprints are practical, downloadable PDF management guides you apply in your company. They are not features inside the software. All plans include the full set of 10.',
           features: ['Delegation guide', 'Turnover reduction guide', 'Multi-branch governance', 'Practical policy templates'],
         },
       ],
@@ -271,7 +271,7 @@ export const en: SiteDictionary = {
       badge: '10 Management Blueprints (PDF)',
       title: 'Software gives you tools. Blueprints give you the management playbook.',
       subtitle: 'Most software vendors leave you to invent your own operational rules. We provide downloadable PDF management guides tested in real SMEs.',
-      description: 'The Blueprints are practical, downloadable PDF management guides you apply in your company. They are not features inside the software. Starter includes 3 guides; all other plans include the full set of 10.',
+      description: 'The Blueprints are practical, downloadable PDF management guides you apply in your company. They are not features inside the software. All plans include the full set of 10.',
       highlightList: [
         'Effective Delegation & Follow-up Guide',
         'Key Talent Loyalty & Retention Guide',
@@ -351,7 +351,7 @@ export const en: SiteDictionary = {
           annualPrice: '6,000',
           monthlyPrice: '600',
           periodLabel: 'EGP / month',
-          highlight: '30 requests/mo + 3 Blueprints (PDF)',
+          highlight: '30 requests/mo + 10 Blueprints (PDF)',
         },
         {
           id: 'growth',
@@ -818,13 +818,13 @@ export const en: SiteDictionary = {
   blueprints: {
     meta: {
       title: '10 Management Blueprints (PDF Guides) | HumAi',
-      description: 'The Blueprints are practical, downloadable PDF management guides you apply in your company. They are not features inside the software. Starter includes 3 guides; all other plans include the full set of 10.',
+      description: 'The Blueprints are practical, downloadable PDF management guides you apply in your company. They are not features inside the software. All plans include the full set of 10.',
     },
     hero: {
       badge: 'Practical PDF Management Guides',
       title: '10 PDF Blueprints to build a strong, scalable management foundation',
       subtitle: 'Software gives you the tools. Our Blueprints give you the downloadable management playbooks to apply with your team.',
-      notPdfsNotice: 'The 10 Blueprints are practical PDF management guides — rules, steps, and metrics you download and apply in your company. They are not modules that auto-configure inside the software. Starter includes 3 guides; all other plans include the full set of 10.',
+      notPdfsNotice: 'The 10 Blueprints are practical PDF management guides — rules, steps, and metrics you download and apply in your company. They are not modules that auto-configure inside the software. All plans include the full set of 10.',
     },
     items: [
       {
@@ -927,7 +927,7 @@ export const en: SiteDictionary = {
     },
     cta: {
       title: 'Blueprints are included with your plan',
-      subtitle: 'Starter includes 3 PDF guides; Growth, Scale, and Business include the full set of 10.',
+      subtitle: 'All plans, including Starter, include the full set of 10 PDF guides.',
       button: 'View Plans & Pricing',
     },
   },
@@ -1007,7 +1007,7 @@ export const en: SiteDictionary = {
         ],
         solutionWithHumai: [
           'A cloud-native platform that deploys in minutes with zero server or hardware costs',
-          'Downloadable PDF management Blueprints providing clear structure and policy (3 on Starter, 10 on other plans)',
+          'Downloadable PDF management Blueprints providing clear structure and policy (all 10 included in every plan)',
           'Transparent, predictable pricing designed specifically for SME budgets',
         ],
         quote: '“HumAi enabled us to expand from 1 to 4 branches with the same management team and zero chaos.”',
@@ -1051,7 +1051,7 @@ export const en: SiteDictionary = {
           'The full system: employees, attendance, shifts, and payroll',
           'Up to 15 employees',
           'WhatsApp AI Assistant: 30 requests per month',
-          '3 Blueprints (PDF guides)',
+          '10 Blueprints (PDF guides)',
           'Basic technical support',
         ],
       },
@@ -1110,7 +1110,7 @@ export const en: SiteDictionary = {
       extraEmployee: 'Each extra employee above the plan limit: 50 EGP per month, or 500 EGP per year (billed as 10 months).',
       extraPack: 'If you reach your monthly request limit, you can buy an add-on pack: 1,000 messages for 200 EGP.',
       support: 'Basic technical support is included on every plan. Priority support starts from the Growth plan.',
-      transparency: 'The Blueprints are practical, downloadable PDF management guides you apply in your company. They are not features inside the software. Starter includes 3 guides; all other plans include the full set of 10.',
+      transparency: 'The Blueprints are practical, downloadable PDF management guides you apply in your company. They are not features inside the software. All plans include the full set of 10.',
       talkToSales: 'Talk to Sales',
     },
     faq: [
