@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { Sparkles, CheckCircle2, ArrowRight, ArrowLeft, ShieldCheck } from 'lucide-react';
 import { getDictionary, locales, type Locale } from '@/lib/i18n';
@@ -36,9 +36,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <MarketingNavbar dict={dict} />
 
       <main className="flex-1">
-        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+        {/* ===================================================================
             1. HERO SECTION
-            â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+            =================================================================== */}
         <section className="relative pt-36 pb-20 md:pt-44 md:pb-28 overflow-hidden dot-grid-bg">
           {/* Ambient Background Glows */}
           <div className="ambient-orb ambient-orb-green -top-24 start-1/4" />
@@ -109,9 +109,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
 
-        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+        {/* ===================================================================
             2. VALUE / TRUST STRIP
-            â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+            =================================================================== */}
         <section className="border-y border-white/[0.08] bg-[#111827]/80 py-4 overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-center justify-between gap-4 text-xs font-mono uppercase tracking-wider text-slate-400">
@@ -125,9 +125,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
 
-        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+        {/* ===================================================================
             3. THE PROBLEM SECTION
-            â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+            =================================================================== */}
         <section className="py-24 bg-[#0B0F19]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionWrapper>
@@ -161,9 +161,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
 
-        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+        {/* ===================================================================
             4. CORE DIFFERENTIATOR (4 CONNECTED LAYERS)
-            â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+            =================================================================== */}
         <section className="py-24 bg-[#0E1422] border-y border-white/[0.08]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionWrapper>
@@ -185,9 +185,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
 
-        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+        {/* ===================================================================
             5. AI EXECUTIVE ASSISTANT TEASER
-            â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+            =================================================================== */}
         <section id="ai-assistant" className="py-24 bg-[#0B0F19] scroll-mt-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionWrapper>
@@ -220,9 +220,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
 
-        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+        {/* ===================================================================
             6. PRODUCT OVERVIEW (4 PILLARS)
-            â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+            =================================================================== */}
         <section className="py-24 bg-[#0E1422] border-y border-white/[0.08]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionWrapper>
@@ -273,9 +273,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
 
-        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+        {/* ===================================================================
             7. PRODUCT EXPERIENCE (REALISTIC UI MOCKUPS)
-            â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+            =================================================================== */}
         <section id="experience" className="py-24 bg-[#0B0F19]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionWrapper>
@@ -297,9 +297,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
 
-        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+        {/* ===================================================================
             8. 10 MANAGEMENT BLUEPRINTS SECTION
-            â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+            =================================================================== */}
         <section className="py-24 bg-[#0E1422] border-y border-white/[0.08]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionWrapper>
@@ -346,9 +346,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
 
-        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+        {/* ===================================================================
             9. WHO HUMAI IS FOR (ROLE USE CASES)
-            â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+            =================================================================== */}
         <section className="py-24 bg-[#0B0F19]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionWrapper>
@@ -387,9 +387,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
 
-        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+        {/* ===================================================================
             10. BEFORE VS AFTER COMPARISON
-            â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+            =================================================================== */}
         <section className="py-24 bg-[#0E1422] border-y border-white/[0.08]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionWrapper>
@@ -410,66 +410,104 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
 
-        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+        {/* ===================================================================
             11. PRICING PREVIEW
-            â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+            =================================================================== */}
         <section className="py-24 bg-[#0B0F19]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionWrapper>
-              <div className="glass-card-featured rounded-3xl p-8 sm:p-12 border border-emerald-500/40 bg-gradient-to-b from-[#161F2E] to-[#111827]">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                  <div className="lg:col-span-7 space-y-4">
-                    <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold">
-                      {h.pricingPreview.badge}
-                    </span>
+              <div className="glass-card-featured rounded-3xl p-8 sm:p-12 border border-emerald-500/40 bg-gradient-to-b from-[#161F2E] to-[#111827] space-y-8">
+                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                  <div className="space-y-3 max-w-2xl">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold">
+                        {h.pricingPreview.badge}
+                      </span>
+                    </div>
                     <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
                       {h.pricingPreview.title}
                     </h2>
-                    <p className="text-slate-300 text-sm leading-relaxed max-w-xl">
+                    <p className="text-slate-300 text-sm leading-relaxed">
                       {h.pricingPreview.subtitle}
                     </p>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4">
-                      <div className="p-4 rounded-xl bg-[#111827] border border-white/[0.06]">
-                        <div className="text-[11px] text-slate-400">{h.pricingPreview.coreTitle}</div>
-                        <div className="text-xl font-bold text-white mt-1">{h.pricingPreview.corePrice} {isRtl ? 'ج.م' : 'EGP'}</div>
-                        <div className="text-[10px] text-slate-500">{h.pricingPreview.corePeriod}</div>
-                      </div>
-
-                      <div className="p-4 rounded-xl bg-[#111827] border border-white/[0.06]">
-                        <div className="text-[11px] text-slate-400">{h.pricingPreview.blueprintsTitle}</div>
-                        <div className="text-xl font-bold text-emerald-400 mt-1">{h.pricingPreview.blueprintsPrice}</div>
-                        <div className="text-[10px] text-slate-500">{isRtl ? 'مشمولة بالكامل' : 'Included'}</div>
-                      </div>
-
-                      <div className="p-4 rounded-xl bg-[#111827] border border-white/[0.06]">
-                        <div className="text-[11px] text-slate-400">{h.pricingPreview.aiTitle}</div>
-                        <div className="text-xl font-bold text-emerald-400 mt-1">{h.pricingPreview.aiPrice}</div>
-                        <div className="text-[10px] text-slate-500">{h.pricingPreview.aiPeriod}</div>
-                      </div>
-                    </div>
                   </div>
 
-                  <div className="lg:col-span-5 flex flex-col items-center justify-center text-center p-6 rounded-2xl bg-[#0B0F19] border border-white/[0.06] space-y-4">
-                    <div className="text-xs text-slate-400">
-                      {isRtl ? 'ترخيص سنوي شامل وبدون مصاريف تركيب أو شروط خفية' : 'Comprehensive annual license with zero setup fees or hidden clauses'}
-                    </div>
-                    <Link
-                      href={`/${locale}/pricing/`}
-                      className="btn-brand-primary w-full text-center text-sm py-3 font-bold"
+                  <Link
+                    href={`/${locale}/pricing/`}
+                    className="btn-brand-primary text-center text-sm py-3.5 px-7 font-bold shrink-0"
+                  >
+                    {h.pricingPreview.cta}
+                  </Link>
+                </div>
+
+                {/* 4 Plan Preview Tiles */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {h.pricingPreview.plans.map((plan) => (
+                    <div
+                      key={plan.id}
+                      className={`p-5 rounded-2xl border flex flex-col justify-between space-y-4 ${
+                        plan.featured
+                          ? 'bg-[#161F2E] border-2 border-emerald-500/60 shadow-lg shadow-emerald-500/10'
+                          : 'bg-[#111827] border-white/[0.06]'
+                      }`}
                     >
-                      {h.pricingPreview.cta}
-                    </Link>
-                  </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between gap-2 min-h-[24px]">
+                          <span className="text-sm font-extrabold text-white">
+                            {plan.name}
+                          </span>
+                          {plan.featured && plan.badge && (
+                            <span className="text-[10px] font-bold bg-emerald-500 text-slate-950 px-2 py-0.5 rounded-full">
+                              {plan.badge}
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-xs text-emerald-400 font-semibold">
+                          {plan.employees}
+                        </div>
+                      </div>
+
+                      <div>
+                        {plan.monthlyPrice ? (
+                          <div className="flex items-baseline gap-1.5 flex-wrap">
+                            <span className="text-2xl font-extrabold text-white">
+                              {plan.monthlyPrice}
+                            </span>
+                            <span className="text-[11px] text-slate-400">
+                              {plan.periodLabel}
+                            </span>
+                          </div>
+                        ) : (
+                          <div className="text-xl font-extrabold text-emerald-400">
+                            {plan.priceLabel}
+                          </div>
+                        )}
+                        <div className="text-[11px] text-slate-400 mt-2 leading-relaxed">
+                          {plan.highlight}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="pt-4 border-t border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-400">
+                  <span>{h.pricingPreview.note}</span>
+                  <Link
+                    href={`/${locale}/pricing/`}
+                    className="text-emerald-400 hover:text-emerald-300 font-bold inline-flex items-center gap-1.5 shrink-0"
+                  >
+                    <span>{h.pricingPreview.cta}</span>
+                    {isRtl ? <ArrowLeft className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
+                  </Link>
                 </div>
               </div>
             </SectionWrapper>
           </div>
         </section>
 
-        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+        {/* ===================================================================
             12. TRUST & SECURITY TEASER
-            â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+            =================================================================== */}
         <section className="py-24 bg-[#0E1422] border-y border-white/[0.08]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionWrapper>
@@ -508,9 +546,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
 
-        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+        {/* ===================================================================
             13. FINAL CONVERSION CTA
-            â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
+            =================================================================== */}
         <section className="py-24 bg-[#0B0F19] relative overflow-hidden text-center">
           <div className="ambient-orb ambient-orb-green top-1/2 start-1/2 -translate-x-1/2 -translate-y-1/2" />
 
@@ -544,4 +582,3 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     </div>
   );
 }
-

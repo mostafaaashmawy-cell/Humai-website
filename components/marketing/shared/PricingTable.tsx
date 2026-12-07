@@ -1,194 +1,205 @@
-﻿'use client';
+'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { Check, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Check, ShieldCheck, ArrowRight, ArrowLeft, Sparkles, Info } from 'lucide-react';
 import type { SiteDictionary } from '@/lib/i18n/types';
 
 export function PricingTable({ dict }: { dict: SiteDictionary }) {
+  const [billingCycle, setBillingCycle] = useState<'annual' | 'monthly'>('monthly');
   const p = dict.pricing;
-  const isAr = dict.locale === 'ar';
-  
+  const isRtl = dict.dir === 'rtl';
 
   return (
-    <div className="w-full space-y-12">
-      {/* 3 Core Blocks Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-        {/* Block 1: HumAi Core Platform */}
-        <div className="glass-card-featured rounded-3xl p-8 sm:p-10 flex flex-col justify-between border-2 border-emerald-500/50 bg-[#161F2E] relative shadow-2xl shadow-emerald-500/10">
-          <div className="space-y-6">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full border border-emerald-500/30">
-                {p.corePlan.badge}
-              </span>
-              <span className="text-xs text-slate-400 font-medium">Cloud Platform</span>
-            </div>
+    <div className="w-full space-y-10" dir={dict.dir}>
+      {/* Billing Cycle Toggle + Annual Slogan */}
+      <div className="flex flex-col items-center justify-center gap-3">
+        <div
+          className="inline-flex items-center p-1.5 rounded-2xl bg-[#111827] border border-white/[0.08] shadow-inner"
+          role="group"
+          aria-label="Billing cycle"
+        >
+          <button
+            type="button"
+            onClick={() => setBillingCycle('monthly')}
+            className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              billingCycle === 'monthly'
+                ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20'
+                : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            {p.billingToggle.monthlyLabel}
+          </button>
 
-            <div>
-              <h3 className="text-2xl font-extrabold text-white mb-2">{p.corePlan.name}</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">{p.corePlan.description}</p>
-            </div>
-
-            <div className="pt-2 pb-4 border-y border-white/[0.08]">
-              <div className="flex items-baseline gap-2">
-                <span className="text-4xl sm:text-5xl font-extrabold text-white">{p.corePlan.price}</span>
-                <span className="text-xs text-slate-400 font-bold">{p.corePlan.period}</span>
-              </div>
-              <p className="text-[11px] text-emerald-400 mt-2 font-medium">
-                {isAr ? 'ترخيص شامل لكافة فروع وموظفي شركتك' : 'Comprehensive license for all branches & staff'}
-              </p>
-            </div>
-
-            <div className="space-y-3">
-              <div className="text-xs font-bold text-slate-200">{p.corePlan.includedTitle}</div>
-              <ul className="space-y-2.5 text-xs text-slate-300">
-                {p.corePlan.features.map((f, i) => (
-                  <li key={i} className="flex items-start gap-2.5">
-                    <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="pt-8 mt-8 border-t border-white/[0.08]">
-            <Link
-              href={`/${dict.locale}/contact/`}
-              className="btn-brand-primary w-full text-center text-sm py-3.5 rounded-xl block font-bold"
+          <button
+            type="button"
+            onClick={() => setBillingCycle('annual')}
+            className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
+              billingCycle === 'annual'
+                ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20'
+                : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            <span>{p.billingToggle.annualLabel}</span>
+            <span
+              className={`text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-extrabold ${
+                billingCycle === 'annual'
+                  ? 'bg-slate-950/15 text-slate-950'
+                  : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+              }`}
             >
-              {p.corePlan.cta}
-            </Link>
-          </div>
-        </div>
-
-        {/* Block 2: 10 Management Blueprints */}
-        <div className="glass-card rounded-3xl p-8 sm:p-10 flex flex-col justify-between border border-white/[0.08] bg-[#111827]/80">
-          <div className="space-y-6">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider bg-white/10 text-slate-200 px-3 py-1 rounded-full">
-                {p.blueprintsPlan.badge}
-              </span>
-              <span className="text-xs text-emerald-400 font-bold">10 Systems</span>
-            </div>
-
-            <div>
-              <h3 className="text-2xl font-extrabold text-white mb-2">{p.blueprintsPlan.name}</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">{p.blueprintsPlan.description}</p>
-            </div>
-
-            <div className="pt-2 pb-4 border-y border-white/[0.08]">
-              <div className="flex items-baseline gap-2">
-                <span className="text-4xl sm:text-5xl font-extrabold text-emerald-400">{p.blueprintsPlan.price}</span>
-              </div>
-              <p className="text-[11px] text-slate-400 mt-2 font-medium">
-                {isAr ? 'مدمجة وتُفعّل تلقائياً مع حساب Core' : 'Included and active with every Core account'}
-              </p>
-            </div>
-
-            <div className="space-y-3">
-              <div className="text-xs font-bold text-slate-200">
-                {isAr ? 'الأنظمة الإدارية المشمولة:' : 'Included Management Systems:'}
-              </div>
-              <ul className="space-y-2.5 text-xs text-slate-300">
-                {p.blueprintsPlan.features.map((f, i) => (
-                  <li key={i} className="flex items-start gap-2.5">
-                    <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="pt-8 mt-8 border-t border-white/[0.08]">
-            <Link
-              href={`/${dict.locale}/blueprints/`}
-              className="btn-brand-secondary w-full text-center text-sm py-3.5 rounded-xl block font-semibold"
-            >
-              {isAr ? 'استكشف الـ Blueprints بالتفصيل' : 'Explore All 10 Blueprints'}
-            </Link>
-          </div>
-        </div>
-
-        {/* Block 3: AI Executive Assistant Add-on */}
-        <div className="glass-card rounded-3xl p-8 sm:p-10 flex flex-col justify-between border border-emerald-500/30 bg-[#161F2E]/80 relative">
-          <div className="space-y-6">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full border border-emerald-500/30">
-                {p.aiAddon.badge}
-              </span>
-              <span className="text-xs text-emerald-400 font-bold">WhatsApp Native</span>
-            </div>
-
-            <div>
-              <h3 className="text-2xl font-extrabold text-white mb-2">{p.aiAddon.name}</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">{p.aiAddon.description}</p>
-            </div>
-
-            {/* Trial Banner */}
-            <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs">
-              <div className="font-bold text-emerald-300">{p.aiAddon.firstMonth}</div>
-              <div className="text-[11px] text-slate-400 mt-0.5">
-                {isAr ? 'بدون إلزام وبدون خصم تلقائي' : 'No automatic deductions or forced contracts'}
-              </div>
-            </div>
-
-            {/* Pricing Options */}
-            <div className="space-y-3 pt-2 pb-4 border-y border-white/[0.08]">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-400">{isAr ? 'تجديد سنوي (الأفضل قيمة):' : 'Annual Renewal (Best Value):'}</span>
-                <span className="font-bold text-white">{p.aiAddon.annualPrice}</span>
-              </div>
-              <div className="text-[11px] font-bold text-emerald-400 bg-emerald-500/15 px-2.5 py-1 rounded-lg text-center">
-                {p.aiAddon.annualSaving}
-              </div>
-              <div className="flex items-center justify-between text-xs pt-1">
-                <span className="text-slate-400">{isAr ? 'تجديد شهري:' : 'Monthly Renewal:'}</span>
-                <span className="text-slate-300 font-mono">{p.aiAddon.monthlyPrice}</span>
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              <div className="text-xs font-bold text-slate-200">
-                {isAr ? 'قدرات المساعد الذكي:' : 'Assistant Capabilities:'}
-              </div>
-              <ul className="space-y-2.5 text-xs text-slate-300">
-                {p.aiAddon.features.map((f, i) => (
-                  <li key={i} className="flex items-start gap-2.5">
-                    <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="pt-8 mt-8 border-t border-white/[0.08]">
-            <Link
-              href={`/${dict.locale}/contact/?plan=ai`}
-              className="btn-brand-primary w-full text-center text-sm py-3.5 rounded-xl block font-bold"
-            >
-              {isAr ? 'ابدأ تجربة المساعد المجانية' : 'Start Free Assistant Trial'}
-            </Link>
-          </div>
+              {p.billingToggle.annualSlogan}
+            </span>
+          </button>
         </div>
       </div>
 
-      {/* Trust & Transparency Note */}
-      <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/[0.06] text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
-          <span>
-            {isAr ? 'ضمان شفافية كامل: لا توجد رسوم خفية، لا توجد مصاريف تركيب، ويمكنك الدفع عبر InstaPay أو التحويل البنكي.' : 'Complete transparency: zero hidden charges, zero setup fees, and payment supported via InstaPay or bank wire.'}
-          </span>
+      {/* 4-Plan Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+        {p.plans.map((plan) => {
+          const isFeatured = Boolean(plan.featured);
+          const isBusiness = plan.id === 'business';
+          const displayPrice =
+            billingCycle === 'annual' ? plan.annualPrice : plan.monthlyPrice;
+          const periodText =
+            billingCycle === 'annual'
+              ? p.billingToggle.perYear
+              : p.billingToggle.perMonth;
+          const ctaHref = isBusiness
+            ? `/${dict.locale}/contact/`
+            : `/${dict.locale}/contact/?plan=${plan.id}`;
+
+          return (
+            <div
+              key={plan.id}
+              className={`rounded-3xl p-7 flex flex-col justify-between transition-all relative ${
+                isFeatured
+                  ? 'glass-card-featured border-2 border-emerald-500/60 bg-[#161F2E] shadow-2xl shadow-emerald-500/15'
+                  : 'glass-card border border-white/[0.08] bg-[#111827]/85 hover:border-white/[0.16]'
+              }`}
+            >
+              <div className="space-y-5">
+                {/* Plan Header + Optional Featured Badge */}
+                <div className="flex flex-wrap items-center justify-between gap-2 min-h-[32px]">
+                  <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/20 whitespace-nowrap">
+                    {plan.employees}
+                  </span>
+
+                  {isFeatured && plan.badge && (
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold bg-emerald-500 text-slate-950 px-3 py-1 rounded-full shadow-sm whitespace-nowrap">
+                      <Sparkles className="w-3 h-3 shrink-0" />
+                      <span>{plan.badge}</span>
+                    </span>
+                  )}
+                </div>
+
+                <div>
+                  <h3 className="text-2xl font-extrabold text-white mb-2">
+                    {plan.name}
+                  </h3>
+                  <p className="text-xs text-slate-400 leading-relaxed min-h-[48px]">
+                    {plan.description}
+                  </p>
+                </div>
+
+                {/* Price Block */}
+                <div className="pt-4 pb-5 border-y border-white/[0.08] min-h-[96px] flex flex-col justify-center">
+                  {displayPrice ? (
+                    <>
+                      <div className="flex items-baseline gap-1.5 flex-wrap">
+                        <span className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                          {displayPrice}
+                        </span>
+                        <span className="text-xs text-emerald-400 font-bold">
+                          {p.billingToggle.currency}
+                        </span>
+                        <span className="text-xs text-slate-400 font-medium">
+                          {periodText}
+                        </span>
+                      </div>
+                      {billingCycle === 'annual' && (
+                        <p className="text-[11px] text-emerald-400/90 mt-1.5 font-medium">
+                          {p.billingToggle.annualSlogan}
+                        </p>
+                      )}
+                    </>
+                  ) : (
+                    <div className="flex items-center">
+                      <span className="text-2xl sm:text-3xl font-extrabold text-emerald-400">
+                        {plan.priceLabel}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Features List */}
+                <ul className="space-y-3 text-xs text-slate-200 pt-1">
+                  {plan.features.map((feature, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <span className="leading-relaxed">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Plan CTA */}
+              <div className="pt-7 mt-7 border-t border-white/[0.08]">
+                <Link
+                  href={ctaHref}
+                  className={`w-full text-center text-sm py-3.5 rounded-xl block font-bold transition-all ${
+                    isFeatured
+                      ? 'btn-brand-primary'
+                      : 'btn-brand-secondary hover:border-emerald-500/40'
+                  }`}
+                >
+                  {plan.cta}
+                </Link>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Pricing Footnotes Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="p-4 rounded-2xl bg-[#111827]/70 border border-white/[0.07] text-xs text-slate-300 flex items-start gap-3">
+          <Info className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+          <p className="leading-relaxed">{p.footnotes.request}</p>
+        </div>
+
+        <div className="p-4 rounded-2xl bg-[#111827]/70 border border-white/[0.07] text-xs text-slate-300 flex items-start gap-3">
+          <Info className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+          <p className="leading-relaxed">{p.footnotes.extraEmployee}</p>
+        </div>
+
+        <div className="p-4 rounded-2xl bg-[#111827]/70 border border-white/[0.07] text-xs text-slate-300 flex items-start gap-3">
+          <Info className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+          <p className="leading-relaxed">{p.footnotes.extraPack}</p>
+        </div>
+
+        <div className="p-4 rounded-2xl bg-[#111827]/70 border border-white/[0.07] text-xs text-slate-300 flex items-start gap-3">
+          <Info className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+          <p className="leading-relaxed">{p.footnotes.support}</p>
+        </div>
+      </div>
+
+      {/* Blueprints Clarification + Talk to Sales */}
+      <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/[0.06] text-xs text-slate-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="flex items-start sm:items-center gap-3">
+          <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5 sm:mt-0" />
+          <span className="leading-relaxed">{p.footnotes.transparency}</span>
         </div>
         <Link
           href={`/${dict.locale}/contact/`}
-          className="text-emerald-400 hover:text-emerald-300 font-bold whitespace-nowrap flex items-center gap-1"
+          className="text-emerald-400 hover:text-emerald-300 font-bold whitespace-nowrap flex items-center gap-1.5 shrink-0"
         >
-          <span>{isAr ? 'استفسر من فريق المبيعات' : 'Talk to Sales'}</span>
-          <ArrowRight className="w-3.5 h-3.5" />
+          <span>{p.footnotes.talkToSales}</span>
+          {isRtl ? (
+            <ArrowLeft className="w-3.5 h-3.5" />
+          ) : (
+            <ArrowRight className="w-3.5 h-3.5" />
+          )}
         </Link>
       </div>
     </div>
@@ -196,4 +207,3 @@ export function PricingTable({ dict }: { dict: SiteDictionary }) {
 }
 
 export default PricingTable;
-
