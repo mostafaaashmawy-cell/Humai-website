@@ -23,7 +23,7 @@ export const en: SiteDictionary = {
 
   // Footer
   footer: {
-    tagline: 'The AI-powered HR & operations platform for modern businesses — featuring an executive WhatsApp assistant and 10 ready-to-use management operating systems.',
+    tagline: 'The AI-powered HR & operations platform for modern businesses — featuring an executive WhatsApp assistant and downloadable PDF management Blueprints.',
     productTitle: 'Product & Platform',
     solutionsTitle: 'Solutions by Role',
     resourcesTitle: 'Resources & Guides',
@@ -68,7 +68,7 @@ export const en: SiteDictionary = {
     faqItems: [
       {
         q: 'Is HumAi just another HR record-keeping tool?',
-        a: 'No. Traditional HR software merely records data. HumAi combines four connected layers: a complete HR system + real-time operations engine + an executive AI assistant on WhatsApp that executes actions + 10 battle-tested management systems (Blueprints).'
+        a: 'No. Traditional HR software merely records data. HumAi combines four connected layers: a complete HR system + real-time operations engine + an executive AI assistant on WhatsApp that executes actions + practical downloadable PDF management Blueprints bundled with your plan (3 on Starter, 10 on all other plans).'
       },
       {
         q: 'How does the AI Assistant ensure financial and payroll accuracy?',
@@ -79,8 +79,8 @@ export const en: SiteDictionary = {
         a: 'None at all. HumAi is 100% cloud-native. Employees clock in from their smartphones within verified GPS geofenced perimeters for each branch, eliminating expensive hardware purchase and maintenance.'
       },
       {
-        q: 'What happens after the AI Assistant’s free first month?',
-        a: 'Your HumAi Core platform (3,800 EGP) and 10 Blueprints continue uninterrupted. You can renew the AI Assistant optionally for 600 EGP/month or save 3,200 EGP with the annual plan at 4,000 EGP/year.'
+        q: 'What happens if we reach the AI Assistant’s monthly request limit?',
+        a: 'The assistant pauses new requests until the allowance resets at the start of the next month, or you can buy an add-on pack: 1,000 messages for 200 EGP. The rest of the system keeps working as usual.'
       },
       {
         q: 'How is company and employee data protected?',
@@ -100,7 +100,7 @@ export const en: SiteDictionary = {
   home: {
     meta: {
       title: 'HumAi | AI-Powered HR & Operations Platform with WhatsApp Assistant',
-      description: 'Unify attendance, shifts, payroll, and field operations in one connected ecosystem. Powered by an executive WhatsApp AI assistant and 10 ready management blueprints.',
+      description: 'Unify attendance, shifts, payroll, and field operations in one connected ecosystem. Powered by an executive WhatsApp AI assistant and downloadable PDF management Blueprints (3 or 10 depending on your plan).',
     },
     hero: {
       eyebrow: 'The Next Generation of HR & Operations',
@@ -120,7 +120,7 @@ export const en: SiteDictionary = {
       'Automated Payroll Engine',
       'Shift & Operations Governance',
       'WhatsApp AI Executive Assistant',
-      '10 Management Blueprints',
+      'PDF Management Blueprints',
     ],
     problem: {
       badge: 'Operational Reality',
@@ -170,9 +170,9 @@ export const en: SiteDictionary = {
         },
         {
           number: '04',
-          name: '10 Management Blueprints',
-          description: 'Ready-to-use organizational operating systems proven to streamline delegation, curb employee turnover, and maintain branch discipline.',
-          features: ['Delegation system', 'Turnover reduction', 'Multi-branch governance', 'Immediate workplace policies'],
+          name: 'PDF Management Blueprints',
+          description: 'The Blueprints are practical, downloadable PDF management guides you apply in your company. They are not features inside the software. Starter includes 3 guides; all other plans include the full set of 10.',
+          features: ['Delegation guide', 'Turnover reduction guide', 'Multi-branch governance', 'Practical policy templates'],
         },
       ],
     },
@@ -268,19 +268,19 @@ export const en: SiteDictionary = {
       ],
     },
     blueprintsTeaser: {
-      badge: '10 Management Blueprints',
-      title: 'Software gives you tools. HumAi also gives you the playbook.',
-      subtitle: 'Most software vendors leave you to invent your own operational rules. We provide 10 battle-tested management systems.',
-      description: 'Not theoretical PDFs. Real, structured management operating systems integrated straight into your HumAi company configuration to master delegation, curb turnover, and standardize branch operations.',
+      badge: '10 Management Blueprints (PDF)',
+      title: 'Software gives you tools. Blueprints give you the management playbook.',
+      subtitle: 'Most software vendors leave you to invent your own operational rules. We provide downloadable PDF management guides tested in real SMEs.',
+      description: 'The Blueprints are practical, downloadable PDF management guides you apply in your company. They are not features inside the software. Starter includes 3 guides; all other plans include the full set of 10.',
       highlightList: [
-        'Effective Delegation & Follow-up System',
-        'Key Talent Loyalty & Retention System',
-        'Employee Turnover Reduction System',
-        'Burnout Prevention & Shift Balance System',
-        'Target & KPI Management System',
-        'Multi-Branch Operational Scaling System',
+        'Effective Delegation & Follow-up Guide',
+        'Key Talent Loyalty & Retention Guide',
+        'Employee Turnover Reduction Guide',
+        'Burnout Prevention & Shift Balance Guide',
+        'Target & KPI Management Guide',
+        'Multi-Branch Operational Scaling Guide',
       ],
-      cta: 'Explore All 10 Blueprints',
+      cta: 'Explore All Blueprints',
     },
     whoItsFor: {
       badge: 'Tailored by Role',
@@ -339,18 +339,51 @@ export const en: SiteDictionary = {
       },
     },
     pricingPreview: {
-      badge: 'Transparent Pricing',
-      title: 'Clear investment with genuine operational ROI',
-      subtitle: 'No hidden setup fees, no forced multi-year commitments. Everything is transparent from the start.',
-      coreTitle: 'HumAi Core Platform',
-      corePrice: '3,800',
-      corePeriod: 'EGP / Annual platform license',
-      blueprintsTitle: '10 Management Blueprints',
-      blueprintsPrice: 'FREE (Fully Included)',
-      aiTitle: 'AI Executive Assistant',
-      aiPrice: 'First Month Free',
-      aiPeriod: 'Then 600 EGP/mo or 4,000 EGP/yr (Save 3,200 EGP)',
-      cta: 'Explore Detailed Pricing Architecture',
+      badge: 'Straightforward pricing that scales with you',
+      title: 'Clear plans. No surprises.',
+      subtitle: 'Every plan includes the full system. Choose the employee cap, AI Assistant allowance, and number of Blueprints that fit your team.',
+      annualSlogan: 'Pay for 10 months, get 12',
+      plans: [
+        {
+          id: 'starter',
+          name: 'Starter',
+          employees: 'Up to 15 employees',
+          annualPrice: '6,000',
+          monthlyPrice: '600',
+          periodLabel: 'EGP / year',
+          highlight: '30 requests/mo + 3 Blueprints (PDF)',
+        },
+        {
+          id: 'growth',
+          name: 'Growth',
+          featured: true,
+          badge: 'Best for most companies',
+          employees: 'Up to 50 employees',
+          annualPrice: '12,000',
+          monthlyPrice: '1,200',
+          periodLabel: 'EGP / year',
+          highlight: '100 req/mo + 10 Blueprints + Priority support',
+        },
+        {
+          id: 'scale',
+          name: 'Scale',
+          employees: 'Up to 100 employees',
+          annualPrice: '20,000',
+          monthlyPrice: '2,000',
+          periodLabel: 'EGP / year',
+          highlight: '200 req/mo + 10 Blueprints + Priority support',
+        },
+        {
+          id: 'business',
+          name: 'Business',
+          employees: '100+ employees',
+          periodLabel: 'Tailored to your company',
+          priceLabel: 'Contact us',
+          highlight: '200+ req/mo + 10 Blueprints + Custom setup',
+        },
+      ],
+      note: 'Each extra employee above the plan limit: 50 EGP per month, or 500 EGP per year (billed as 10 months).',
+      cta: 'View Detailed Pricing & Plans',
     },
     securityTeaser: {
       badge: 'Security & Governance',
@@ -636,9 +669,9 @@ export const en: SiteDictionary = {
       ],
     },
     cta: {
-      title: 'Ready to try an executive assistant working for you 24/7?',
-      subtitle: 'Start today and take advantage of the assistant’s free first month.',
-      button: 'Start Free Assistant Trial',
+      title: 'Ready to try an executive assistant on WhatsApp for your team?',
+      subtitle: "An executive assistant on WhatsApp that understands natural Egyptian Arabic, within your plan's monthly request allowance.",
+      button: 'Get Started with HumAi',
     },
   },
 
@@ -784,19 +817,19 @@ export const en: SiteDictionary = {
   // 5. Blueprints Page
   blueprints: {
     meta: {
-      title: '10 Management Blueprints | HumAi — Ready Operating Systems',
-      description: '10 structured management operating systems to master delegation, curb employee turnover, prevent burnout, and scale branches.',
+      title: '10 Management Blueprints (PDF Guides) | HumAi',
+      description: 'The Blueprints are practical, downloadable PDF management guides you apply in your company. They are not features inside the software. Starter includes 3 guides; all other plans include the full set of 10.',
     },
     hero: {
-      badge: 'Management Operating Systems',
-      title: '10 Blueprints to build a strong, scalable management foundation',
-      subtitle: 'Software gives you the tools. HumAi also gives you the operational playbook used by leading enterprises.',
-      notPdfsNotice: '⚠️ These are NOT static PDF ebooks or theoretical reading materials. They are practical operational systems with concrete rules, metrics, and workflows integrated directly into your HumAi configuration.',
+      badge: 'Practical PDF Management Guides',
+      title: '10 PDF Blueprints to build a strong, scalable management foundation',
+      subtitle: 'Software gives you the tools. Our Blueprints give you the downloadable management playbooks to apply with your team.',
+      notPdfsNotice: 'The 10 Blueprints are practical PDF management guides — rules, steps, and metrics you download and apply in your company. They are not modules that auto-configure inside the software. Starter includes 3 guides; all other plans include the full set of 10.',
     },
     items: [
       {
         number: '01',
-        name: 'Effective Delegation & Follow-up System',
+        name: 'Effective Delegation & Follow-up Guide',
         category: 'Leadership & Control',
         problem: 'The business owner is buried in trivial daily firefighting and cannot focus on strategic growth due to fear of employee oversights.',
         whatYouLearn: 'How to establish tiered delegation levels and structured checkpoint reviews to track outcomes without suffocating micromanagement.',
@@ -804,7 +837,7 @@ export const en: SiteDictionary = {
       },
       {
         number: '02',
-        name: 'Key Talent Loyalty & Retention System',
+        name: 'Key Talent Loyalty & Retention Guide',
         category: 'Talent Management',
         problem: 'Investing months training key staff only to watch them jump ship to competitors shortly after.',
         whatYouLearn: 'Designing vesting bonus structures, milestone rewards, and genuine recognition mechanisms tied to tenure.',
@@ -812,7 +845,7 @@ export const en: SiteDictionary = {
       },
       {
         number: '03',
-        name: 'Remote & Hybrid Teams System',
+        name: 'Remote & Hybrid Teams Guide',
         category: 'Modern Operations',
         problem: 'Constant anxiety over remote productivity and difficulty verifying output without disruptive check-ins.',
         whatYouLearn: 'Transitioning from "hours in seat" to "audited deliverables", with structured core collaboration hours.',
@@ -820,7 +853,7 @@ export const en: SiteDictionary = {
       },
       {
         number: '04',
-        name: 'Hiring & Rapid Onboarding System (14 Days)',
+        name: 'Hiring & Rapid Onboarding Guide (14 Days)',
         category: 'Team Building',
         problem: 'Protracted hiring pipelines followed by weeks of disorientation before new hires become productive.',
         whatYouLearn: 'Clear evaluation rubrics and a 14-day structured onboarding checklist setting expectations from day one.',
@@ -828,7 +861,7 @@ export const en: SiteDictionary = {
       },
       {
         number: '05',
-        name: 'Turnover Reduction System',
+        name: 'Turnover Reduction Guide',
         category: 'Operational Stability',
         problem: 'High staff turnover that drains HR resources and multiplies recruitment and training expenses.',
         whatYouLearn: 'Diagnosing early exit signals, resolving workplace friction points before resignation, and conducting actionable exit reviews.',
@@ -836,7 +869,7 @@ export const en: SiteDictionary = {
       },
       {
         number: '06',
-        name: 'Burnout Prevention & Shift Balance System',
+        name: 'Burnout Prevention & Shift Balance Guide',
         category: 'Organizational Health',
         problem: 'Overburdening your best performers until exhaustion sets in and work quality degrades.',
         whatYouLearn: 'Fair shift allocation rules, identifying early fatigue indicators, and mandatory rotation schedules.',
@@ -844,15 +877,15 @@ export const en: SiteDictionary = {
       },
       {
         number: '07',
-        name: 'Target & KPI Management System',
+        name: 'Target & KPI Management Guide',
         category: 'Performance & Growth',
         problem: 'Employees work hard all day, yet quarterly company goals are missed due to ambiguous priorities.',
-        whatYouLearn: 'Drafting SMART KPIs directly linked to company profitability and tying them to automated reward tiers.',
+        whatYouLearn: 'Drafting SMART KPIs directly linked to company profitability and tying them to clear reward tiers.',
         operationalOutcome: 'Aligns daily team effort directly with company growth and revenue objectives.',
       },
       {
         number: '08',
-        name: 'Multi-Branch Scaling System',
+        name: 'Multi-Branch Scaling Guide',
         category: 'Expansion & Scale',
         problem: 'Opening a second or third branch dilutes operational control and causes quality discrepancies.',
         whatYouLearn: 'Standardizing attendance rules, workplace policies, and reporting cadences so every branch runs uniformly.',
@@ -860,7 +893,7 @@ export const en: SiteDictionary = {
       },
       {
         number: '09',
-        name: 'Discipline & Workplace Policy System',
+        name: 'Discipline & Workplace Policy Guide',
         category: 'Governance & Rules',
         problem: 'Arbitrary penalties sparking toxic disputes, or excessive leniency breeding tardiness and disrespect.',
         whatYouLearn: 'A progressive, legally compliant penalty and reward policy protecting management authority and employee rights.',
@@ -868,7 +901,7 @@ export const en: SiteDictionary = {
       },
       {
         number: '10',
-        name: 'Conflict Resolution & Difficult Personalities System',
+        name: 'Conflict Resolution & Difficult Personalities Guide',
         category: 'Relationship Management',
         problem: 'Interpersonal friction among managers and staff poisoning team culture and dragging down productivity.',
         whatYouLearn: 'A formal protocol to document incidents, de-escalate tensions, and resolve disputes impartially.',
@@ -876,26 +909,26 @@ export const en: SiteDictionary = {
       },
     ],
     implementationSteps: {
-      title: 'How are these Blueprints activated in your company?',
+      title: 'How do you apply these Blueprints in your company?',
       steps: [
         {
-          step: 'Select the Blueprint matching your priority',
-          description: 'Identify your most pressing challenge: branch lateness, delegation, turnover, or shift planning.',
+          step: 'Choose the guide matching your priority',
+          description: 'Identify your most pressing challenge right now: tardiness, delegation, turnover, or branch scaling.',
         },
         {
-          step: 'Activate the settings with one click in HumAi',
-          description: 'The platform configures attendance rules, shifts, and review templates according to the Blueprint standard.',
+          step: 'Download the PDF and review the playbook',
+          description: 'Go through the step-by-step framework, evaluation rubrics, and recommended workplace rules inside the guide.',
         },
         {
-          step: 'Observe measurable operational discipline',
-          description: 'Track performance improvements through the live operations dashboard and WhatsApp assistant.',
+          step: 'Apply the rules with your team using HumAi',
+          description: "Roll out the policies with your managers and use HumAi's shifts, attendance, and tracking tools to enforce them daily.",
         },
       ],
     },
     cta: {
-      title: 'Get all 10 Blueprints free with your HumAi Core subscription',
-      subtitle: 'Invest in a complete operating system built to scale your business for years to come.',
-      button: 'Start Free Trial & Access Blueprints',
+      title: 'Blueprints are included with your plan',
+      subtitle: 'Starter includes 3 PDF guides; Growth, Scale, and Business include the full set of 10.',
+      button: 'View Plans & Pricing',
     },
   },
 
@@ -974,7 +1007,7 @@ export const en: SiteDictionary = {
         ],
         solutionWithHumai: [
           'A cloud-native platform that deploys in minutes with zero server or hardware costs',
-          '10 ready-to-use management blueprints providing immediate structure and policy',
+          'Downloadable PDF management Blueprints providing clear structure and policy (3 on Starter, 10 on other plans)',
           'Transparent, predictable pricing designed specifically for SME budgets',
         ],
         quote: '“HumAi enabled us to expand from 1 to 4 branches with the same management team and zero chaos.”',
@@ -989,77 +1022,113 @@ export const en: SiteDictionary = {
   // 7. Pricing Page
   pricing: {
     meta: {
-      title: 'Pricing & Plans | HumAi — Transparent Value, Zero Hidden Fees',
-      description: 'Clear, straightforward pricing: HumAi Core at 3,800 EGP includes the full platform and 10 Blueprints, plus a free first month for the AI Assistant.',
+      title: 'Pricing & Plans | HumAi — Starter, Growth, Scale, Business',
+      description: 'HumAi plans: Starter from 600 EGP/month or 6,000/year, Growth from 1,200 or 12,000, Scale from 2,000 or 20,000, and Business tailored to you. Full system, WhatsApp AI Assistant, and PDF management Blueprints.',
     },
     hero: {
-      badge: 'Transparent Pricing',
-      title: 'Predictable operational investment with zero hidden costs',
-      subtitle: 'A comprehensive core platform covering everything your business needs, with the option to supercharge decisions with the AI Assistant.',
+      badge: 'Straightforward pricing that scales with you',
+      title: 'Clear plans. No surprises.',
+      subtitle: 'Every plan includes the full system. Choose the employee cap, AI Assistant allowance, and number of Blueprints that fit your team.',
     },
-    corePlan: {
-      badge: 'Core Platform',
-      name: 'HumAi Core',
-      price: '3,800',
-      period: 'EGP / Annual platform license',
-      description: 'The complete cloud HR and operations platform for all employees in your company.',
-      includedTitle: 'Includes all core capabilities:',
-      features: [
-        'Complete digital employee records & organizational directory',
-        'GPS Geofenced mobile attendance (no hardware needed)',
-        'Flexible shift scheduling & multi-branch governance',
-        'Automated payroll calculation with labor law compliance',
-        'Bank-ready disbursal sheets, electronic wallets & InstaPay files',
-        'Lightweight self-service employee web & mobile portal (PWA)',
-        'Live leave balance tracking & multi-level approval workflows',
-        'Encrypted cloud vault for contracts and employee records',
-        'Live real-time operational branch monitoring dashboard',
-        'Free continuous software updates & dedicated support',
-      ],
-      cta: 'Subscribe to HumAi Core Today',
+    billingToggle: {
+      monthlyLabel: 'Monthly',
+      annualLabel: 'Annual',
+      annualSlogan: 'Pay for 10 months, get 12',
+      currency: 'EGP',
+      perMonth: '/ month',
+      perYear: '/ year',
     },
-    blueprintsPlan: {
-      badge: 'Included at No Cost',
-      name: '10 Management Blueprints',
-      price: '0 EGP (Included with Core)',
-      description: '10 structured management operating systems for delegation, talent retention, and branch scaling integrated directly into your setup.',
-      features: [
-        'Effective Delegation & Follow-up System',
-        'Key Talent Loyalty & Retention System',
-        'Employee Turnover Reduction System',
-        'Burnout Prevention & Shift Balance System',
-        'Target & KPI Management System',
-        'Multi-Branch Operational Scaling System',
-        'Discipline & Workplace Policy System',
-        'Remote & Hybrid Teams System',
-        'Hiring & Rapid Onboarding System (14 Days)',
-        'Conflict Resolution & Difficult Personalities System',
-      ],
-    },
-    aiAddon: {
-      badge: 'Optional Executive Superpower',
-      name: 'HumAi Executive Assistant (AI)',
-      firstMonth: 'First Month 100% Free (Live Trial)',
-      monthlyPrice: '600 EGP / Month',
-      annualPrice: '4,000 EGP / Year',
-      annualSaving: 'Save 3,200 EGP with the annual plan',
-      description: 'Your executive assistant on WhatsApp for operational oversight, instant inquiries, and audited financial actions.',
-      features: [
-        'Unlimited WhatsApp interactions in natural business language',
-        'Instant queries on attendance, tardiness, and leave balances',
-        'Audited bonuses, deductions, and salary advances with double confirmation',
-        'Fast operational summaries and payroll analytics on the road',
-        'Strict phone number authentication & permanent audit logging',
-      ],
+    plans: [
+      {
+        id: 'starter',
+        name: 'Starter',
+        employees: 'Up to 15 employees',
+        description: 'For small teams building structured HR, attendance, and payroll from day one.',
+        monthlyPrice: '600',
+        annualPrice: '6,000',
+        cta: 'Choose Starter',
+        features: [
+          'The full system: employees, attendance, shifts, and payroll',
+          'Up to 15 employees',
+          'WhatsApp AI Assistant: 30 requests per month',
+          '3 Blueprints (PDF guides)',
+          'Basic technical support',
+        ],
+      },
+      {
+        id: 'growth',
+        name: 'Growth',
+        featured: true,
+        badge: 'Best for most companies',
+        employees: 'Up to 50 employees',
+        description: 'For growing businesses and multi-shift teams needing faster operational oversight.',
+        monthlyPrice: '1,200',
+        annualPrice: '12,000',
+        cta: 'Choose Growth',
+        features: [
+          'The full system: employees, attendance, shifts, and payroll',
+          'Up to 50 employees',
+          'WhatsApp AI Assistant: 100 requests per month',
+          '10 Blueprints (PDF guides)',
+          'Priority support',
+        ],
+      },
+      {
+        id: 'scale',
+        name: 'Scale',
+        employees: 'Up to 100 employees',
+        description: 'For larger multi-branch operations relying daily on instant reporting and control.',
+        monthlyPrice: '2,000',
+        annualPrice: '20,000',
+        cta: 'Choose Scale',
+        features: [
+          'The full system: employees, attendance, shifts, and payroll',
+          'Up to 100 employees',
+          'WhatsApp AI Assistant: 200 requests per month',
+          '10 Blueprints (PDF guides)',
+          'Priority support',
+        ],
+      },
+      {
+        id: 'business',
+        name: 'Business',
+        employees: '100+ employees',
+        description: 'For enterprises needing custom workflows, tailored permissions, and higher AI limits.',
+        priceLabel: 'Contact us',
+        cta: 'Contact us',
+        features: [
+          'A customized system for your company',
+          '100+ employees',
+          'WhatsApp AI Assistant: 200+ requests per month',
+          '10 Blueprints (PDF guides)',
+          'Priority support',
+        ],
+      },
+    ],
+    footnotes: {
+      request: 'A request is one message you send to the AI Assistant that it answers successfully, no matter how many actions it takes behind the scenes. The monthly limit applies to the whole company, not per user.',
+      extraEmployee: 'Each extra employee above the plan limit: 50 EGP per month, or 500 EGP per year (billed as 10 months).',
+      extraPack: 'If you reach your monthly request limit, you can buy an add-on pack: 1,000 messages for 200 EGP.',
+      support: 'Basic technical support is included on every plan. Priority support starts from the Growth plan.',
+      transparency: 'The Blueprints are practical, downloadable PDF management guides you apply in your company. They are not features inside the software. Starter includes 3 guides; all other plans include the full set of 10.',
+      talkToSales: 'Talk to Sales',
     },
     faq: [
       {
-        q: 'Does HumAi Core involve any hidden setup or installation fees?',
-        a: 'None whatsoever. The 3,800 EGP annual price includes the complete platform, all 10 Blueprints, ongoing system updates, and support with zero hidden charges.',
+        q: 'Are there any hidden fees or setup charges?',
+        a: 'No hidden fees and no setup charges. You pay the published plan price, and you can add extra employees or an extra AI message pack if you need them.',
       },
       {
-        q: 'What happens after the AI Assistant’s free first month?',
-        a: 'You will never be automatically charged. Your HumAi Core platform remains fully operational. You can opt to renew the assistant monthly (600 EGP) or annually (4,000 EGP, saving 3,200 EGP).',
+        q: 'What if we go over the employee limit?',
+        a: 'Each extra employee above the plan limit: 50 EGP per month, or 500 EGP per year (billed as 10 months).',
+      },
+      {
+        q: 'What counts as a request, and what if we run out of our monthly allowance?',
+        a: 'A request is one message you send to the AI Assistant that it answers successfully, no matter how many actions it takes behind the scenes. The monthly limit applies to the whole company, not per user. If you reach your monthly request limit, you can buy an add-on pack: 1,000 messages for 200 EGP.',
+      },
+      {
+        q: 'Who can use the AI Assistant?',
+        a: 'The WhatsApp AI Assistant is available to admins and managers only, not to all employees.',
       },
       {
         q: 'Do we need to buy fingerprint scanners or local servers?',
@@ -1072,8 +1141,8 @@ export const en: SiteDictionary = {
     ],
     cta: {
       title: 'Start managing your company with clarity today',
-      subtitle: 'Our onboarding team in Cairo is ready to activate your account on the same day.',
-      button: 'Get Started Now — Instant Activation',
+      subtitle: 'Our onboarding team in Cairo is ready to help you pick the right plan and activate your account on the same day.',
+      button: 'Contact us to Get Started',
     },
   },
 
