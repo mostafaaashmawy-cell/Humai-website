@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { CheckCircle2, Zap, BookOpen } from 'lucide-react';
 import { getDictionary, locales, type Locale } from '@/lib/i18n';
@@ -84,10 +84,10 @@ export default async function BlueprintsPage({ params }: { params: Promise<{ loc
           <SectionWrapper>
             <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
               <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">
-                {isRtl ? 'أنظمة التشغيل العشرة' : 'The 10 Operational Systems'}
+                {isRtl ? 'أدلة الإدارة العشرة (PDF)' : 'The 10 PDF Management Guides'}
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
-                {isRtl ? 'قوالب إدارية عملية لحل أهم 10 مشاكل' : 'Practical Frameworks for the Top 10 SME Challenges'}
+                {isRtl ? 'أدلة إدارة عملية لحل أهم 10 مشاكل في الشركات' : 'Practical PDF Guides for the Top 10 SME Challenges'}
               </h2>
             </div>
 
@@ -121,7 +121,7 @@ export default async function BlueprintsPage({ params }: { params: Promise<{ loc
 
                       <div>
                         <span className="font-bold text-white block mb-0.5">
-                          {isRtl ? 'ما الذي يقدمه النظام؟' : 'What the system provides:'}
+                          {isRtl ? 'ما الذي يقدمه الدليل؟' : 'What the guide provides:'}
                         </span>
                         <p className="text-slate-300">{item.whatYouLearn}</p>
                       </div>
@@ -208,4 +208,3 @@ export default async function BlueprintsPage({ params }: { params: Promise<{ loc
     </div>
   );
 }
-

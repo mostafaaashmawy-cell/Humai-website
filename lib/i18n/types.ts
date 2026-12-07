@@ -172,14 +172,20 @@ export interface SiteDictionary {
       badge: string;
       title: string;
       subtitle: string;
-      coreTitle: string;
-      corePrice: string;
-      corePeriod: string;
-      blueprintsTitle: string;
-      blueprintsPrice: string;
-      aiTitle: string;
-      aiPrice: string;
-      aiPeriod: string;
+      annualSlogan: string;
+      plans: {
+        id: string;
+        name: string;
+        featured?: boolean;
+        badge?: string;
+        employees: string;
+        annualPrice?: string;
+        monthlyPrice?: string;
+        periodLabel: string;
+        priceLabel?: string;
+        highlight: string;
+      }[];
+      note: string;
       cta: string;
     };
     securityTeaser: {
@@ -347,32 +353,34 @@ export interface SiteDictionary {
       title: string;
       subtitle: string;
     };
-    corePlan: {
-      badge: string;
+    billingToggle: {
+      monthlyLabel: string;
+      annualLabel: string;
+      annualSlogan: string;
+      currency: string;
+      perMonth: string;
+      perYear: string;
+    };
+    plans: {
+      id: string;
       name: string;
-      price: string;
-      period: string;
+      featured?: boolean;
+      badge?: string;
+      employees: string;
       description: string;
-      includedTitle: string;
-      features: string[];
+      monthlyPrice?: string;
+      annualPrice?: string;
+      priceLabel?: string;
       cta: string;
-    };
-    blueprintsPlan: {
-      badge: string;
-      name: string;
-      price: string;
-      description: string;
       features: string[];
-    };
-    aiAddon: {
-      badge: string;
-      name: string;
-      firstMonth: string;
-      monthlyPrice: string;
-      annualPrice: string;
-      annualSaving: string;
-      description: string;
-      features: string[];
+    }[];
+    footnotes: {
+      request: string;
+      extraEmployee: string;
+      extraPack: string;
+      support: string;
+      transparency: string;
+      talkToSales: string;
     };
     faq: { q: string; a: string }[];
     cta: {

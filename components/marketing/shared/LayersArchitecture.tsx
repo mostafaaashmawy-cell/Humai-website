@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -75,7 +75,7 @@ export function LayersArchitecture({ dict }: { dict: SiteDictionary }) {
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                 <span>{diff.layers[activeLayer].number}</span>
-                <span>â€¢</span>
+                <span>•</span>
                 <span>{diff.layers[activeLayer].name}</span>
               </div>
 
@@ -146,4 +146,3 @@ export function LayersArchitecture({ dict }: { dict: SiteDictionary }) {
 }
 
 export default LayersArchitecture;
-
