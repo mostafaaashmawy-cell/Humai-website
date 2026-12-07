@@ -6,7 +6,7 @@ import { Check, ShieldCheck, ArrowRight, ArrowLeft, Sparkles, Info } from 'lucid
 import type { SiteDictionary } from '@/lib/i18n/types';
 
 export function PricingTable({ dict }: { dict: SiteDictionary }) {
-  const [billingCycle, setBillingCycle] = useState<'annual' | 'monthly'>('annual');
+  const [billingCycle, setBillingCycle] = useState<'annual' | 'monthly'>('monthly');
   const p = dict.pricing;
   const isRtl = dict.dir === 'rtl';
 
