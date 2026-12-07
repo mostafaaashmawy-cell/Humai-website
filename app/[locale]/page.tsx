@@ -423,9 +423,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                       <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold">
                         {h.pricingPreview.badge}
                       </span>
-                      <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                        {h.pricingPreview.annualSlogan}
-                      </span>
                     </div>
                     <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
                       {h.pricingPreview.title}
@@ -471,10 +468,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                       </div>
 
                       <div>
-                        {plan.annualPrice ? (
+                        {plan.monthlyPrice ? (
                           <div className="flex items-baseline gap-1.5 flex-wrap">
                             <span className="text-2xl font-extrabold text-white">
-                              {plan.annualPrice}
+                              {plan.monthlyPrice}
                             </span>
                             <span className="text-[11px] text-slate-400">
                               {plan.periodLabel}

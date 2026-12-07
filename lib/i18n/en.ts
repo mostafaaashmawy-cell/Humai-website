@@ -350,7 +350,7 @@ export const en: SiteDictionary = {
           employees: 'Up to 15 employees',
           annualPrice: '6,000',
           monthlyPrice: '600',
-          periodLabel: 'EGP / year',
+          periodLabel: 'EGP / month',
           highlight: '30 requests/mo + 3 Blueprints (PDF)',
         },
         {
@@ -361,7 +361,7 @@ export const en: SiteDictionary = {
           employees: 'Up to 50 employees',
           annualPrice: '12,000',
           monthlyPrice: '1,200',
-          periodLabel: 'EGP / year',
+          periodLabel: 'EGP / month',
           highlight: '100 req/mo + 10 Blueprints + Priority support',
         },
         {
@@ -370,7 +370,7 @@ export const en: SiteDictionary = {
           employees: 'Up to 100 employees',
           annualPrice: '20,000',
           monthlyPrice: '2,000',
-          periodLabel: 'EGP / year',
+          periodLabel: 'EGP / month',
           highlight: '200 req/mo + 10 Blueprints + Priority support',
         },
         {

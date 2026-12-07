@@ -350,7 +350,7 @@ export const ar: SiteDictionary = {
           employees: 'حتى 15 موظف',
           annualPrice: '6,000',
           monthlyPrice: '600',
-          periodLabel: 'ج.م / سنوياً',
+          periodLabel: 'ج.م / شهرياً',
           highlight: 'مساعد ذكي: 30 request شهريًا • 3 Blueprints (PDF)',
         },
         {
@@ -361,7 +361,7 @@ export const ar: SiteDictionary = {
           employees: 'حتى 50 موظف',
           annualPrice: '12,000',
           monthlyPrice: '1,200',
-          periodLabel: 'ج.م / سنوياً',
+          periodLabel: 'ج.م / شهرياً',
           highlight: 'مساعد ذكي: 100 request شهريًا • 10 Blueprints • Priority support',
         },
         {
@@ -370,7 +370,7 @@ export const ar: SiteDictionary = {
           employees: 'حتى 100 موظف',
           annualPrice: '20,000',
           monthlyPrice: '2,000',
-          periodLabel: 'ج.م / سنوياً',
+          periodLabel: 'ج.م / شهرياً',
           highlight: 'مساعد ذكي: 200 request شهريًا • 10 Blueprints • Priority support',
         },
         {
