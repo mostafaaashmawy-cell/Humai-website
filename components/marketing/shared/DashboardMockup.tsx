@@ -171,7 +171,7 @@ export function DashboardMockup({ dict }: { dict: SiteDictionary }) {
                     {isAr ? 'إجمالي المستحقات: 284,500 ج.م' : 'Net Disbursal: 284,500 EGP'}
                   </h4>
                   <p className="text-xs text-slate-400 mt-0.5">
-                    {isAr ? 'تم تطبيق التأمينات، السلف، والخصومات آلياً بنسبة دقة 100%' : 'Taxes, deductions & advances reconciled automatically'}
+                    {isAr ? 'تم تطبيق نسب التأمينات اللي حددتها الشركة، مع السلف والخصومات' : 'Company-set insurance rates, advances, and deductions applied'}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">

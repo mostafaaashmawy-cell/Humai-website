@@ -54,6 +54,29 @@ export function PricingTable({ dict }: { dict: SiteDictionary }) {
         </div>
       </div>
 
+      {/* Included in every plan */}
+      <div className="rounded-3xl border border-emerald-500/20 bg-[#111827]/80 p-6 sm:p-8 space-y-5">
+        <div className="space-y-2 max-w-3xl">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-white">
+            {p.included.title}
+          </h2>
+          <p className="text-sm text-slate-300 leading-relaxed">
+            {p.included.subtitle}
+          </p>
+        </div>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-200">
+          {p.included.items.map((item) => (
+            <li key={item} className="flex items-start gap-2.5 min-w-0">
+              <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+              <span className="leading-relaxed break-words">{item}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="text-xs text-slate-400 leading-relaxed">
+          {p.included.ratesNote}
+        </p>
+      </div>
+
       {/* 4-Plan Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
         {p.plans.map((plan) => {

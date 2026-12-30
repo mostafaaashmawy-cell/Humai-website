@@ -172,6 +172,7 @@ export interface SiteDictionary {
       badge: string;
       title: string;
       subtitle: string;
+      includedNote: string;
       annualSlogan: string;
       plans: {
         id: string;
@@ -360,6 +361,12 @@ export interface SiteDictionary {
       currency: string;
       perMonth: string;
       perYear: string;
+    };
+    included: {
+      title: string;
+      subtitle: string;
+      items: string[];
+      ratesNote: string;
     };
     plans: {
       id: string;

@@ -111,7 +111,7 @@ export const en: SiteDictionary = {
       trustBadges: [
         'Instant setup — zero hardware required',
         'Strict tenant data isolation & security',
-        'Compliant with Egyptian labor laws & social insurance',
+        'Insurance and tax rates set by your company admin',
       ],
     },
     valueStrip: [
@@ -204,7 +204,7 @@ export const en: SiteDictionary = {
     productOverview: {
       badge: 'Platform Pillars',
       title: 'Comprehensive tools for the full employee lifecycle',
-      subtitle: 'From the employee’s first day of onboarding to automated payroll runs, tax compliance, and multi-branch shifts.',
+      subtitle: 'From the employee’s first day of onboarding to automated payroll runs that apply the insurance and tax rates your company configures, plus multi-branch shifts.',
       pillars: [
         {
           id: 'employee-exp',
@@ -233,8 +233,8 @@ export const en: SiteDictionary = {
         {
           id: 'payroll-engine',
           title: 'Automated Payroll Engine',
-          description: 'An automated engine pulling attendance hours, deductions, advances, and bonuses in seconds, generating bank files and InstaPay transfers.',
-          capabilities: ['Instant payroll calculations', 'Labor law compliance', 'Bank & InstaPay files', 'Full financial audit trail'],
+          description: 'An automated engine pulling attendance hours, deductions, advances, and bonuses in seconds, then exporting a CSV payment file for bank transfer, InstaPay, or Vodafone Cash.',
+          capabilities: ['Bulk monthly payroll', 'Company-set insurance & tax rates', 'Bank, InstaPay & Vodafone Cash CSV', 'Full financial audit trail'],
           linkText: 'Payroll engine details',
           href: '/en/platform#payroll',
         },
@@ -332,7 +332,7 @@ export const en: SiteDictionary = {
         items: [
           'One unified cloud platform updated with live operational data in real time',
           'An executive WhatsApp AI assistant answering instantly and executing upon confirmation',
-          'Automated payroll generated with one click, complete with InstaPay & bank sheets',
+          'Monthly payroll for all employees in one go, with a CSV file for bank transfer, InstaPay, or Vodafone Cash',
           'GPS geofenced mobile attendance eliminating hardware costs and check-in fraud',
           'Encrypted digital document archiving with automated contract renewal alerts',
         ],
@@ -341,7 +341,8 @@ export const en: SiteDictionary = {
     pricingPreview: {
       badge: 'Straightforward pricing that scales with you',
       title: 'Clear plans. No surprises.',
-      subtitle: 'Every plan includes the full system. Choose the employee cap, AI Assistant allowance, and number of Blueprints that fit your team.',
+      subtitle: 'Every plan includes the full system with all features. Plans differ only by employee count and monthly WhatsApp AI Assistant requests.',
+      includedNote: 'All 10 PDF Blueprints are included in every plan. Extra employees and extra AI packs are optional add-ons.',
       annualSlogan: 'Pay for 10 months, get 12',
       plans: [
         {
@@ -379,7 +380,7 @@ export const en: SiteDictionary = {
           employees: '100+ employees',
           periodLabel: 'Tailored to your company',
           priceLabel: 'Contact us',
-          highlight: '200+ req/mo + 10 Blueprints + Custom setup',
+          highlight: '200+ req/mo + 10 Blueprints + Priority support',
         },
       ],
       note: 'Each extra employee above the plan limit: 50 EGP per month, or 500 EGP per year (billed as 10 months).',
@@ -439,10 +440,10 @@ export const en: SiteDictionary = {
         whyItMatters: 'When employees check leave balances, clock in with verified dignity, and access digital payslips, trust rises and HR inquiries plummet.',
         businessBenefit: 'Reduces repetitive employee inquiries by over 70%.',
         features: [
-          'GPS Geofenced mobile clock-in/out',
-          'Automated leave & permission workflows',
+          'GPS Geofenced mobile clock-in/out, with one check-in per day or multiple check-ins',
+          'Multi-day leave that excludes weekly days off and public holidays',
           'Cash advance requests and installment tracking',
-          'Encrypted digital payslips with deduction breakdowns',
+          'Digital payslips with employee receipt confirmation',
           'Self-service personal info & document uploads',
         ],
       },
@@ -456,7 +457,7 @@ export const en: SiteDictionary = {
         features: [
           '360° unified digital employee profiles',
           'Encrypted document vault for National IDs & certificates',
-          'Proactive alerts for contract expiry & probation reviews',
+          'In-app alerts 30 and 14 days before contract, probation, national ID, residency, and passport expiry',
           'Flexible organizational chart & job family hierarchies',
           'Granular permissions by department and branch',
         ],
@@ -470,8 +471,8 @@ export const en: SiteDictionary = {
         businessBenefit: 'Eliminates buddy-punching and guarantees shift readiness.',
         features: [
           'Meter-accurate GPS perimeter for every branch',
-          'Morning, evening, and rotating flexible shift schedules',
-          'Live dashboard showing present, absent, and late staff',
+          'Weekly shift roster, manager-approved shift swaps, and a company-set night-shift allowance',
+          'Live dashboard showing present, absent, and late staff — managers see only their direct team',
           'Automated calculation of tardiness and approved overtime',
           'Off-site task logging with supervisor approval',
         ],
@@ -479,15 +480,15 @@ export const en: SiteDictionary = {
       {
         id: 'payroll-engine',
         title: 'Automated Payroll Engine',
-        tagline: 'Generate complete monthly payroll in seconds with full local compliance',
-        whatIsIt: 'An automated financial engine pulling attendance, penalties, advances, and bonuses into final compliant payslips.',
+        tagline: 'Generate complete monthly payroll in seconds using the rates your company configures',
+        whatIsIt: 'An automated financial engine pulling attendance, penalties, advances, and bonuses into final payslips, using the insurance and tax rates set by your company admin.',
         whyItMatters: 'Manual payroll consumes days of executive time and causes friction with staff.',
         businessBenefit: 'Completes monthly payroll in minutes with 100% calculation accuracy.',
         features: [
-          'Instant net pay calculation after all deductions & bonuses',
-          'Egyptian social insurance & labor law tax compliance',
-          'Export bank-ready files, digital wallets, and InstaPay sheets',
-          'Individual encrypted digital payslips for all staff',
+          'Run monthly payroll for all employees in one go',
+          'Applies the social insurance and tax rates set by your company admin',
+          'Export a CSV payment file for bank transfer, InstaPay, or Vodafone Cash',
+          'Digital payslips with employee receipt confirmation after payment',
           'Complete audit trail recording every deduction rationale',
         ],
       },
@@ -501,7 +502,7 @@ export const en: SiteDictionary = {
         },
         {
           title: 'Target & KPI Management',
-          description: 'Set monthly and quarterly team targets directly linked to automated bonus calculations.',
+          description: 'Set monthly and quarterly team targets and KPIs, and follow progress from the same platform.',
         },
         {
           title: 'Digital Contracts & Policies',
@@ -684,7 +685,7 @@ export const en: SiteDictionary = {
     hero: {
       badge: 'Feature Catalog',
       title: 'Every capability you need to build a disciplined, scalable company',
-      subtitle: 'Explore our complete suite of features engineered to reduce management friction and elevate team performance.',
+      subtitle: 'Every plan includes the full system with all of these features. Plans differ only by employee count and monthly WhatsApp AI Assistant requests.',
     },
     categories: [
       {
@@ -698,14 +699,19 @@ export const en: SiteDictionary = {
             description: 'Define meter-accurate perimeters for each branch. Employees can only record check-in within that designated zone.',
           },
           {
-            title: 'Flexible & Rotating Shifts',
-            benefit: 'Accommodates retail, restaurant, and round-the-clock shift schedules.',
-            description: 'Schedule morning, evening, and rotating shifts with automatic notification to staff regarding their upcoming hours.',
+            title: 'One Check-In or Multiple Check-Ins',
+            benefit: 'Match attendance to how your company actually works.',
+            description: 'Choose one check-in per day, or allow multiple check-ins, from your company settings.',
+          },
+          {
+            title: 'Weekly Shift Roster & Swaps',
+            benefit: 'Keep retail, restaurant, and night teams covered.',
+            description: 'Build a weekly shift roster, let employees request shift swaps with manager approval, and set a night-shift allowance that your company defines.',
           },
           {
             title: 'Live Operational Monitoring',
-            benefit: 'Instant awareness of branch occupancy and absences.',
-            description: 'A live dashboard showing managers exactly who checked in and who is running late across departments.',
+            benefit: 'Instant awareness of who is in and who is late.',
+            description: 'A live dashboard showing attendance and lateness. Managers follow only their direct team, while the company admin sees the whole company.',
           },
           {
             title: 'Automated Overtime & Lateness',
@@ -717,27 +723,32 @@ export const en: SiteDictionary = {
       {
         id: 'payroll',
         name: 'Automated Payroll & Benefits',
-        description: 'End-to-end payroll runs compliant with local labor laws and tax deductions.',
+        description: 'End-to-end payroll runs that apply the insurance, tax, and allowance rates your company configures.',
         items: [
           {
-            title: 'One-Click Payroll Run',
+            title: 'Bulk Monthly Payroll',
             benefit: 'Close monthly payroll in minutes instead of days.',
-            description: 'Pulls attendance hours, absences, salary advances, bonuses, and penalties into audited final salary sheets.',
+            description: 'Run payroll for all employees in one go. The system pulls attendance, absences, salary advances, bonuses, and penalties into audited salary sheets.',
           },
           {
-            title: 'Labor Law & Insurance Compliance',
-            benefit: 'Avoid legal fines and labor inspection disputes.',
-            description: 'Applies employee and employer social insurance deductions according to the latest regulatory frameworks.',
+            title: 'Company-Configured Insurance & Tax Rates',
+            benefit: 'Your admin sets the rates; payroll applies them.',
+            description: 'Your company admin sets the social insurance and tax rates for your company, and the system applies those rates when calculating payroll.',
           },
           {
-            title: 'InstaPay & Bank Disbursal Sheets',
+            title: 'Bank, InstaPay & Vodafone Cash CSV',
             benefit: 'Disburse salaries quickly and securely.',
-            description: 'Generates bank transfer sheets compatible with electronic wallets and Egypt’s InstaPay network for instant pay.',
+            description: 'Export a CSV payment file for bank transfer, InstaPay, or Vodafone Cash, with support for Arabic names.',
           },
           {
-            title: 'Encrypted Digital Payslips',
-            benefit: 'Privacy and clarity for every team member.',
-            description: 'Issues secure, password-protected digital payslips detailing gross pay, deductions, and net take-home salary.',
+            title: 'Digital Payslips & Receipt Confirmation',
+            benefit: 'Clear pay details, plus proof the employee received salary.',
+            description: 'Digital payslips show gross pay, deductions, and net salary. After payment, the employee confirms receipt and the confirmation is recorded.',
+          },
+          {
+            title: 'Salary Advances',
+            benefit: 'Track advances without a side spreadsheet.',
+            description: 'Employees can request salary advances, managers review them, and approved amounts are deducted through payroll.',
           },
         ],
       },
@@ -747,9 +758,9 @@ export const en: SiteDictionary = {
         description: 'Transparent workflows for vacation balances and formal permissions.',
         items: [
           {
-            title: 'Live Leave Balance Tracker',
-            benefit: 'Instant balance clarity with zero HR inquiries.',
-            description: 'Tracks annual, casual, and medical leave allowances in real time, updating automatically upon approved requests.',
+            title: 'Multi-Day Leave & Company Balances',
+            benefit: 'Leave days match your real working calendar.',
+            description: 'Multi-day leave requests exclude weekly days off and public holidays. Your company sets annual, casual, and sick leave balances, and overlapping or over-balance requests are blocked.',
           },
           {
             title: 'Multi-Level Approval Workflows',
@@ -764,9 +775,21 @@ export const en: SiteDictionary = {
         ],
       },
       {
+        id: 'targets',
+        name: 'Targets & KPIs',
+        description: 'Set clear goals for people and teams, then follow progress in one place.',
+        items: [
+          {
+            title: 'Targets and KPIs',
+            benefit: 'Everyone knows what success looks like this month.',
+            description: 'Set targets and KPIs for employees and teams, and review progress alongside attendance, payroll, and operations.',
+          },
+        ],
+      },
+      {
         id: 'documents',
         name: 'Contracts & Digital Vault',
-        description: 'Secure cloud archiving for compliance and contract renewals.',
+        description: 'Secure cloud archiving and in-app expiry reminders for key employee dates and documents.',
         items: [
           {
             title: 'Cloud Document Vault',
@@ -774,14 +797,31 @@ export const en: SiteDictionary = {
             description: 'Encrypted storage for National IDs, academic certificates, criminal records, and military status sheets.',
           },
           {
-            title: 'Contract & Probation Alerts',
-            benefit: 'Avoid legal oversights and surprise expirations.',
-            description: 'Automated notifications 30 and 60 days before contract expiry or probation review milestones.',
+            title: 'Contract & Document Expiry Alerts',
+            benefit: 'See upcoming expiries before they become a surprise.',
+            description: 'In-app notifications for the company admin and the direct manager 30 and 14 days before contracts, probation, national IDs, residency, and passports expire.',
           },
           {
             title: 'Vetted Contract Templates',
-            benefit: 'Legally sound agreements tailored for Egyptian businesses.',
-            description: 'Standardized templates for fixed-term, remote, and contractor agreements compliant with best practices.',
+            benefit: 'Ready agreements tailored for Egyptian businesses.',
+            description: 'Standardized templates for fixed-term, remote, and contractor agreements aligned with common workplace practice.',
+          },
+        ],
+      },
+      {
+        id: 'setup',
+        name: 'Setup & Manager Access',
+        description: 'Get a new company running quickly, with manager access limited to the right people.',
+        items: [
+          {
+            title: 'Guided Setup Checklist',
+            benefit: 'New companies know exactly what to do first.',
+            description: 'A guided setup checklist walks a new company through the first configuration steps after signup.',
+          },
+          {
+            title: 'Managers See Their Direct Team',
+            benefit: 'Each manager stays focused on their own people.',
+            description: 'Manager access is limited to their direct team. Company admins keep visibility across the whole company.',
           },
         ],
       },
@@ -974,7 +1014,7 @@ export const en: SiteDictionary = {
         solutionWithHumai: [
           'An automated payroll engine calculating net pay accurately in minutes',
           'A self-service employee app letting staff check balances and payslips independently',
-          'An encrypted cloud vault with proactive alerts for contract renewals and probations',
+          'An encrypted cloud vault with in-app alerts 30 and 14 days before contracts, probation, and key documents expire',
         ],
         quote: '“Payroll that previously took 4 days of auditing now finishes in a few clicks with zero errors.”',
       },
@@ -1023,12 +1063,12 @@ export const en: SiteDictionary = {
   pricing: {
     meta: {
       title: 'Pricing & Plans | HumAi — Starter, Growth, Scale, Business',
-      description: 'HumAi plans: Starter from 600 EGP/month or 6,000/year, Growth from 1,200 or 12,000, Scale from 2,000 or 20,000, and Business tailored to you. Full system, WhatsApp AI Assistant, and PDF management Blueprints.',
+      description: 'HumAi plans: Starter from 600 EGP/month or 6,000/year, Growth from 1,200 or 12,000, Scale from 2,000 or 20,000, and Business tailored to you. Every plan includes the full system with all features. Plans differ only by employee count and WhatsApp AI Assistant requests.',
     },
     hero: {
       badge: 'Straightforward pricing that scales with you',
       title: 'Clear plans. No surprises.',
-      subtitle: 'Every plan includes the full system. Choose the employee cap, AI Assistant allowance, and number of Blueprints that fit your team.',
+      subtitle: 'Every plan includes the full system with all features. Plans differ only by employee count and monthly WhatsApp AI Assistant requests.',
     },
     billingToggle: {
       monthlyLabel: 'Monthly',
@@ -1038,17 +1078,35 @@ export const en: SiteDictionary = {
       perMonth: '/ month',
       perYear: '/ year',
     },
+    included: {
+      title: 'Included in every plan',
+      subtitle: 'Starter, Growth, Scale, and Business all include the full system with every feature. Choose a plan by employee count and monthly WhatsApp AI Assistant requests.',
+      items: [
+        'Employee records and GPS attendance, with one check-in per day or multiple check-ins',
+        'Multi-day leave that excludes weekly days off and public holidays, with balances your company sets',
+        'Weekly shift roster, manager-approved shift swaps, and a night-shift allowance your company sets',
+        'Salary advances, plus targets and KPIs',
+        'Monthly payroll for all employees in one go, with a CSV file for bank transfer, InstaPay, or Vodafone Cash',
+        'Digital payslips with employee receipt confirmation',
+        'Manager access limited to their direct team',
+        'In-app alerts 30 and 14 days before contract, probation, national ID, residency, and passport expiry',
+        'Guided setup checklist for new companies',
+        'WhatsApp AI Assistant, within the monthly request allowance of the plan',
+        'All 10 PDF Blueprints',
+      ],
+      ratesNote: 'Your company admin sets leave balances, social insurance and tax rates, and night-shift allowances according to your company’s policy.',
+    },
     plans: [
       {
         id: 'starter',
         name: 'Starter',
         employees: 'Up to 15 employees',
-        description: 'For small teams building structured HR, attendance, and payroll from day one.',
+        description: 'Full system with every feature, for teams of up to 15 employees.',
         monthlyPrice: '600',
         annualPrice: '6,000',
         cta: 'Choose Starter',
         features: [
-          'The full system: employees, attendance, shifts, and payroll',
+          'The full system with all features',
           'Up to 15 employees',
           'WhatsApp AI Assistant: 30 requests per month',
           '10 Blueprints (PDF guides)',
@@ -1061,12 +1119,12 @@ export const en: SiteDictionary = {
         featured: true,
         badge: 'Best for most companies',
         employees: 'Up to 50 employees',
-        description: 'For growing businesses and multi-shift teams needing faster operational oversight.',
+        description: 'Full system with every feature, for teams of up to 50 employees.',
         monthlyPrice: '1,200',
         annualPrice: '12,000',
         cta: 'Choose Growth',
         features: [
-          'The full system: employees, attendance, shifts, and payroll',
+          'The full system with all features',
           'Up to 50 employees',
           'WhatsApp AI Assistant: 100 requests per month',
           '10 Blueprints (PDF guides)',
@@ -1077,12 +1135,12 @@ export const en: SiteDictionary = {
         id: 'scale',
         name: 'Scale',
         employees: 'Up to 100 employees',
-        description: 'For larger multi-branch operations relying daily on instant reporting and control.',
+        description: 'Full system with every feature, for teams of up to 100 employees.',
         monthlyPrice: '2,000',
         annualPrice: '20,000',
         cta: 'Choose Scale',
         features: [
-          'The full system: employees, attendance, shifts, and payroll',
+          'The full system with all features',
           'Up to 100 employees',
           'WhatsApp AI Assistant: 200 requests per month',
           '10 Blueprints (PDF guides)',
@@ -1093,11 +1151,11 @@ export const en: SiteDictionary = {
         id: 'business',
         name: 'Business',
         employees: '100+ employees',
-        description: 'For enterprises needing custom workflows, tailored permissions, and higher AI limits.',
+        description: 'Full system with every feature, for companies with more than 100 employees.',
         priceLabel: 'Contact us',
         cta: 'Contact us',
         features: [
-          'A customized system for your company',
+          'The full system with all features',
           '100+ employees',
           'WhatsApp AI Assistant: 200+ requests per month',
           '10 Blueprints (PDF guides)',
@@ -1114,6 +1172,10 @@ export const en: SiteDictionary = {
       talkToSales: 'Talk to Sales',
     },
     faq: [
+      {
+        q: 'What is the difference between the plans?',
+        a: 'Every plan includes the full system with all features, including attendance, leave, shifts, payroll, advances, KPIs, expiry alerts, and all 10 PDF Blueprints. Plans differ only by employee count and monthly WhatsApp AI Assistant requests: Starter covers up to 15 employees and 30 requests, Growth up to 50 and 100, Scale up to 100 and 200, and Business is for 100+ employees with 200+ requests.',
+      },
       {
         q: 'Are there any hidden fees or setup charges?',
         a: 'No hidden fees and no setup charges. You pay the published plan price, and you can add extra employees or an extra AI message pack if you need them.',
