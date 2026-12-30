@@ -38,6 +38,9 @@ export default async function FeaturesPage({ params }: { params: Promise<{ local
     pwa: <Smartphone className="w-5 h-5 text-emerald-400" />,
     workflows: <Workflow className="w-5 h-5 text-emerald-400" />,
     security: <KeyRound className="w-5 h-5 text-emerald-400" />,
+    documents: <FileSpreadsheet className="w-5 h-5 text-emerald-400" />,
+    'ai-features': <Sparkles className="w-5 h-5 text-emerald-400" />,
+    setup: <Layers className="w-5 h-5 text-emerald-400" />,
   };
 
   return (
@@ -83,7 +86,7 @@ export default async function FeaturesPage({ params }: { params: Promise<{ local
           </div>
         </section>
 
-        {/* 2. 10 STRUCTURED FEATURE CATEGORIES */}
+        {/* 2. STRUCTURED FEATURE CATEGORIES */}
         <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="space-y-20">
             {f.categories.map((cat, cIdx) => (
@@ -99,7 +102,9 @@ export default async function FeaturesPage({ params }: { params: Promise<{ local
                       </div>
                       <div>
                         <div className="text-xs font-bold text-emerald-400">
-                          {isRtl ? `القسم ${cIdx + 1} من 10` : `Category ${cIdx + 1} of 10`}
+                          {isRtl
+                            ? `القسم ${cIdx + 1} من ${f.categories.length}`
+                            : `Category ${cIdx + 1} of ${f.categories.length}`}
                         </div>
                         <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
                           {cat.name}

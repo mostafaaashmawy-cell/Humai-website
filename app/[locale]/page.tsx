@@ -430,6 +430,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     <p className="text-slate-300 text-sm leading-relaxed">
                       {h.pricingPreview.subtitle}
                     </p>
+                    <p className="text-emerald-300/90 text-xs sm:text-sm leading-relaxed">
+                      {h.pricingPreview.includedNote}
+                    </p>
                   </div>
 
                   <Link
